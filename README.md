@@ -23,12 +23,13 @@ O cálculo já assume que o atacante conhece a lista inteira. A segurança vem d
 
 ## Site
 
-Página estática no visual de nota fiscal do [tô lisa](https://tolisa.com.br/), sem dependências e sem build.
+Página estática, sem dependências e sem build.
 
 - Sorteio com `crypto.getRandomValues` e amostragem por rejeição (sem viés entre as palavras).
 - De 3 a 12 palavras, separadas por hífen, ponto, vírgula ou sublinhado.
 - Opções de maiúsculas, número e símbolo para sites que exigem. O número e o símbolo grudam no fim de uma palavra sorteada e entram na conta de bits.
 - Mostra os números dos dados de cada palavra e converte números de dados físicos em palavras.
+- Explica o método e responde as dúvidas comuns, com as fontes (inspirado no [diceware.dmuth.org](https://diceware.dmuth.org/)).
 - Sem analytics nem cookies. A CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.
 
 Rodar localmente:
@@ -68,6 +69,17 @@ curl -sSLO https://raw.githubusercontent.com/pythonprobr/palavras/master/palavra
 python3 build/make.py pt_br_full.txt palavras.txt build/denylist.txt diceware-ptbr.txt
 ```
 
+## Fontes
+
+- Arnold Reinhold, [The Diceware Passphrase Home Page](https://theworld.com/~reinhold/diceware.html) e [Diceware FAQ](https://theworld.com/~reinhold/dicewarefaq.html)
+- EFF, [Dice-Generated Passphrases](https://www.eff.org/dice) e [New Wordlists for Random Passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
+- NIST, [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), seção 3.1.1 (sem regras de composição, aceitar pelo menos 64 caracteres)
+- MDN, [Crypto.getRandomValues()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)
+- xkcd 936, [Password Strength](https://xkcd.com/936/)
+- Douglas Muth, [diceware.dmuth.org](https://diceware.dmuth.org/) (inspiração)
+
+Diceware é marca registrada de A. G. Reinhold.
+
 ## Licença
 
-Código sob MIT. A fonte [VT323](https://fonts.google.com/specimen/VT323) (Peter Hull) vai junto em `fonts/`, sob a [SIL OFL 1.1](fonts/VT323-OFL.txt). A lista é derivada do conteúdo do FrequencyWords (CC BY-SA 4.0) e é distribuída sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Código sob MIT. A lista é derivada do conteúdo do FrequencyWords (CC BY-SA 4.0) e é distribuída sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -3,88 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>diceware pt-br · frases-senha</title>
+<title>Diceware PT-BR</title>
 <meta name="description" content="Gerador de frases-senha com palavras em português. Tudo roda no seu navegador, nada é enviado.">
-<meta name="theme-color" content="#6b4a2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%23f6efdc' stroke='%23222' stroke-width='2.5'/%3E%3Cg fill='%23222'%3E%3Ccircle cx='10.5' cy='10.5' r='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='21.5' cy='21.5' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%230f766e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='22' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<main class="paper">
-  <h1>diceware pt-br</h1>
-  <p class="c muted">frases-senha em português</p>
+<main class="wrap">
+  <header class="intro">
+    <p class="eyebrow">diceware-ptbr</p>
+    <h1>Frases-senha em português</h1>
+    <p class="lede">Palavras sorteadas de uma lista de 7776. Seis delas dão ~77 bits, o mesmo nível da lista da EFF: fácil de lembrar, inviável de adivinhar.</p>
+  </header>
 
-  <div class="hr"></div>
-
-  <div id="phrase" class="phrase" aria-live="polite" aria-atomic="true">carregando…</div>
-  <div id="codes" class="rows hidden" aria-label="Números dos dados de cada palavra"></div>
-
-  <div class="acts">
-    <button id="gen" class="big" type="button" disabled>gerar outra</button>
-    <button id="copy" class="big" type="button" disabled>copiar</button>
-  </div>
-
-  <div class="hr"></div>
-
-  <div class="row">
-    <span class="l" id="count-label">palavras</span><span class="d"></span>
-    <span class="v stepper" role="group" aria-labelledby="count-label">
-      <button type="button" id="minus" aria-label="Uma palavra a menos">−</button>
-      <output id="count" aria-live="polite">6</output>
-      <button type="button" id="plus" aria-label="Uma palavra a mais">+</button>
-    </span>
-  </div>
-  <div class="row">
-    <span class="l">força</span><span class="d"></span>
-    <span class="v" id="bits">—</span>
-  </div>
-  <p class="c muted small" id="verdict"></p>
-
-  <fieldset class="opt">
-    <legend class="c muted">separador</legend>
-    <div class="seg">
-      <label><input type="radio" name="sep" value="-" checked><span>hífen <b>-</b></span></label>
-      <label><input type="radio" name="sep" value="."><span>ponto <b>.</b></span></label>
-      <label><input type="radio" name="sep" value=","><span>vírgula <b>,</b></span></label>
-      <label><input type="radio" name="sep" value="_"><span>sublinhado <b>_</b></span></label>
+  <section class="card result" aria-label="Sua frase-senha">
+    <div id="phrase" class="phrase" aria-live="polite" aria-atomic="true">
+      <span class="loading">carregando lista…</span>
     </div>
-  </fieldset>
+    <div class="actions">
+      <button id="gen" class="btn primary" type="button" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Gerar outra
+      </button>
+      <button id="copy" class="btn" type="button" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="copy-label">Copiar</span>
+      </button>
+    </div>
+    <div class="strength">
+      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+      <p id="bits" class="bits"></p>
+    </div>
+  </section>
 
-  <div class="chips" role="group" aria-label="Opções">
-    <label class="chip"><input type="checkbox" id="caps">maiúsculas</label>
-    <label class="chip"><input type="checkbox" id="digit">número</label>
-    <label class="chip"><input type="checkbox" id="symbol">símbolo</label>
-    <label class="chip"><input type="checkbox" id="showcodes">dados</label>
-  </div>
-  <p class="c muted small hint">maiúscula, número e símbolo só pra site que exige. a força vem das palavras.</p>
+  <section class="card controls" aria-label="Opções">
+    <div class="field">
+      <span class="label" id="count-label">Palavras</span>
+      <div class="stepper" role="group" aria-labelledby="count-label">
+        <button type="button" id="minus" aria-label="Uma palavra a menos">−</button>
+        <output id="count" aria-live="polite">6</output>
+        <button type="button" id="plus" aria-label="Uma palavra a mais">+</button>
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend class="label">Separador</legend>
+      <div class="seg">
+        <label><input type="radio" name="sep" value="-" checked><span>hífen</span></label>
+        <label><input type="radio" name="sep" value="."><span>ponto</span></label>
+        <label><input type="radio" name="sep" value=","><span>vírgula</span></label>
+        <label><input type="radio" name="sep" value="_"><span>sublinhado</span></label>
+      </div>
+    </fieldset>
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="caps"><span>Iniciais maiúsculas</span></label>
+      <label class="check"><input type="checkbox" id="digit"><span>Incluir um número</span></label>
+      <label class="check"><input type="checkbox" id="symbol"><span>Incluir um símbolo</span></label>
+      <label class="check"><input type="checkbox" id="codes" checked><span>Mostrar dados</span></label>
+    </div>
+    <p class="hint">Maiúscula, número e símbolo existem só para sites que exigem. A força vem das palavras.</p>
+  </section>
 
-  <div class="hr"></div>
+  <section class="card dice" aria-labelledby="dice-title">
+    <h2 id="dice-title">Com dados de verdade</h2>
+    <p>Quer sortear sem depender de computador? Jogue cinco dados (ou um dado cinco vezes) para cada palavra e procure o número na lista. Ou digite os números aqui:</p>
+    <label for="rolls" class="sr-only">Números dos dados, cinco por palavra</label>
+    <input id="rolls" type="text" inputmode="numeric" placeholder="ex.: 11111 34521 66666" autocomplete="off" spellcheck="false">
+    <p id="lookup" class="lookup" aria-live="polite"></p>
+    <p class="download"><a href="diceware-ptbr.txt" download>Baixar a lista (.txt)</a></p>
+  </section>
 
-  <h2>*** dados de verdade ***</h2>
-  <p class="c muted small">jogue 5 dados por palavra e digite os números</p>
-  <label for="rolls" class="sr-only">Números dos dados, cinco por palavra</label>
-  <input id="rolls" type="text" inputmode="numeric" placeholder="ex: 11111 34521" autocomplete="off" spellcheck="false">
-  <div id="lookup" class="rows" aria-live="polite"></div>
+  <section class="prose" aria-labelledby="about-title">
+    <h2 id="about-title">Sobre o Diceware</h2>
+    <p>Senha fraca ainda é uma das maiores brechas de segurança. O problema é falta de aleatoriedade (entropia): a gente é péssimo inventando sequências aleatórias, mas é ótimo lembrando frases.</p>
+    <p>O Diceware junta as duas coisas. O método foi publicado por Arnold Reinhold em 1995: você joga cinco dados, e o número formado (por exemplo, <code>34521</code>) aponta uma palavra numa lista de 7776 (6<sup>5</sup>). Repete para cada palavra. A lista é pública. A segurança vem só do sorteio: cada palavra vale log<sub>2</sub> 7776 ≈ 12,9 bits, e seis palavras dão 7776<sup>6</sup> ≈ 2,2 × 10<sup>23</sup> combinações.</p>
+    <p>Este site faz o mesmo com uma lista em português, inteiro no seu navegador. Para entender a ideia em um minuto, veja a tirinha <a href="https://xkcd.com/936/">Password Strength</a> do xkcd. Para o método completo, leia a <a href="https://theworld.com/~reinhold/diceware.html">proposta original</a>.</p>
+  </section>
 
-  <div class="hr"></div>
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Perguntas frequentes</h2>
 
-  <details class="about">
-    <summary>como funciona?</summary>
-    <p><b>Sorteio.</b> <code>crypto.getRandomValues</code> do navegador, sem viés entre as palavras.</p>
-    <p><b>Nada sai daqui.</b> Sem analytics nem cookies, e a política de segurança da página bloqueia qualquer envio de dados. Carregou, funciona offline.</p>
-    <p><b>A lista.</b> 7776 palavras comuns do português, de 4 a 9 letras, sem acento e sem palavrão. Frequência das legendas do OpenSubtitles (<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>), conferida no dicionário do LibreOffice (<a href="https://github.com/pythonprobr/palavras">pythonprobr/palavras</a>).</p>
-    <p><b>Senha mestra.</b> Use 6 palavras ou mais e não troque nenhuma depois do sorteio. Escolher “a que soa melhor” tira aleatoriedade.</p>
-    <p><b>No terminal.</b> <code>cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -sd-</code></p>
-  </details>
+    <details>
+      <summary>Quantas palavras eu uso?</summary>
+      <p>Seis, para a maioria dos usos. É o que recomendam o próprio <a href="https://theworld.com/~reinhold/dicewarefaq.html">Reinhold</a> e a <a href="https://www.eff.org/dice">EFF</a>. Seis palavras dão 77,5 bits.</p>
+      <p>Para coisas de alto valor, como a senha mestra do gerenciador de senhas ou a criptografia do disco, Reinhold sugere de sete a nove palavras. Cada palavra a mais soma 12,9 bits.</p>
+    </details>
 
-  <p class="c muted foot">
-    <a href="diceware-ptbr.txt" download>baixar lista</a> ·
-    <a href="https://github.com/fernandollisboa/diceware-ptbr">github</a>
-  </p>
+    <details>
+      <summary>Devo colocar número, símbolo ou maiúscula?</summary>
+      <p>Só se o site exigir. A norma de autenticação do NIST (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B</a>, seção 3.1.1.2) diz que os sites não devem exigir mistura de tipos de caractere e que devem aceitar senhas de pelo menos 64 caracteres.</p>
+      <p>Comprimento vale mais que símbolo: numa frase de seis palavras, um número soma ~6 bits e um símbolo ~5,6, enquanto uma palavra a mais soma 12,9. Quando as opções estão ligadas, o número e o símbolo grudam no fim de uma palavra sorteada, e a conta de bits já inclui esse sorteio.</p>
+    </details>
+
+    <details>
+      <summary>O sorteio é seguro?</summary>
+      <p>Ele usa <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"><code>crypto.getRandomValues</code></a>, o gerador criptográfico do navegador, com amostragem por rejeição para que todas as 7776 palavras tenham a mesma chance. Isso parte do princípio de que seu computador e seu navegador não estão comprometidos.</p>
+      <p>O Reinhold recomenda dados de verdade em vez de programas. Já o <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">guia do The Intercept</a> lembra que gerar no computador quase sempre basta. Se quiser seguir o método à risca, use a seção “Com dados de verdade”.</p>
+    </details>
+
+    <details>
+      <summary>A senha sai do meu navegador?</summary>
+      <p>Não. A página é estática (GitHub Pages), sem analytics, sem cookies e sem servidor próprio. A política de segurança da página (CSP) bloqueia qualquer envio de dados, e depois de carregada ela funciona offline.</p>
+      <p>Se preferir não depender do site, <a href="https://github.com/fernandollisboa/diceware-ptbr">baixe o repositório</a> e rode <code>python3 -m http.server</code>, use o script <code>senha</code> no terminal ou jogue dados com a lista impressa.</p>
+    </details>
+
+    <details>
+      <summary>De onde vêm as palavras?</summary>
+      <p>A lista original do Reinhold e a lista longa da EFF são em inglês. Esta foi montada para o português: são as 7776 palavras mais frequentes nas legendas do OpenSubtitles (<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>) que também existem no dicionário do LibreOffice (<a href="https://github.com/pythonprobr/palavras">pythonprobr/palavras</a>).</p>
+      <p>Ficaram só palavras de 4 a 9 letras, sem acento nem cedilha, para digitar em qualquer teclado. Plurais e pares de gênero repetidos saíram. Palavrões e termos ofensivos também saíram, seguindo a mesma ideia da <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">lista da EFF</a>, que tirou palavras ofensivas, sensíveis ou carregadas. O script que gera a lista está no repositório.</p>
+    </details>
+
+    <details>
+      <summary>Isso me protege de phishing ou vazamento?</summary>
+      <p>Não. Uma senha forte não adianta se você digitar ela num site falso ou repetir a mesma senha num serviço que vazar. Use uma senha diferente por site (um gerenciador de senhas resolve isso), ative a verificação em duas etapas e, onde existir, prefira passkeys.</p>
+    </details>
+
+    <details>
+      <summary>E as passkeys?</summary>
+      <p><a href="https://fidoalliance.org/passkeys/">Passkeys</a> (padrão FIDO) substituem a senha e resistem a phishing. Use onde o site oferecer. A frase-senha continua útil onde não tem passkey: a senha mestra do gerenciador, a criptografia do disco, o Wi-Fi e as chaves SSH e GPG.</p>
+    </details>
+
+    <details>
+      <summary>Existem outros geradores assim?</summary>
+      <p>Este site se inspira no <a href="https://diceware.dmuth.org/">diceware.dmuth.org</a>, de Douglas Muth, que gera em inglês. A <a href="https://www.eff.org/dice">EFF</a> explica como usar dados de verdade com a lista dela.</p>
+    </details>
+  </section>
+
+  <section class="prose sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Fontes</h2>
+    <ul>
+      <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/diceware.html">The Diceware Passphrase Home Page</a> (1995, atualizada)</li>
+      <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/dicewarefaq.html">The Diceware FAQ</a></li>
+      <li>EFF, <a href="https://www.eff.org/dice">Dice-Generated Passphrases</a></li>
+      <li>EFF (Joseph Bonneau), <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">New Wordlists for Random Passphrases</a> (2016)</li>
+      <li>NIST, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B-4: Authentication and Authenticator Management</a> (2025), seção 3.1.1</li>
+      <li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">Crypto.getRandomValues()</a></li>
+      <li>xkcd 936, <a href="https://xkcd.com/936/">Password Strength</a></li>
+      <li>Micah Lee, The Intercept, <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">Passphrases That You Can Memorize — But That Even the NSA Can’t Guess</a> (2015)</li>
+      <li>FIDO Alliance, <a href="https://fidoalliance.org/passkeys/">Passkeys</a></li>
+      <li>Hermit Dave, <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (frequência das palavras, CC BY-SA 4.0)</li>
+      <li>pythonprobr, <a href="https://github.com/pythonprobr/palavras">palavras</a> (dicionário do LibreOffice)</li>
+      <li>Douglas Muth, <a href="https://diceware.dmuth.org/">Diceware Password Generator</a> (inspiração)</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <a href="https://github.com/fernandollisboa/diceware-ptbr">Código no GitHub</a>
+    <span>Diceware é marca registrada de A. G. Reinhold · código MIT · lista CC BY-SA 4.0</span>
+  </footer>
 </main>
 </body>
 </html>
