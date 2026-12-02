@@ -26,7 +26,7 @@ O cálculo já assume que o atacante conhece a lista inteira. A segurança vem d
 Página estática no visual de nota fiscal do [tô lisa](https://tolisa.com.br/), sem dependências e sem build.
 
 - Sorteio com `crypto.getRandomValues` e amostragem por rejeição (sem viés entre as palavras).
-- De 3 a 12 palavras, separadas por hífen, ponto ou vírgula.
+- De 3 a 12 palavras, separadas por hífen, ponto, vírgula ou sublinhado.
 - Opções de maiúsculas, número e símbolo para sites que exigem. O número e o símbolo grudam no fim de uma palavra sorteada e entram na conta de bits.
 - Mostra os números dos dados de cada palavra e converte números de dados físicos em palavras.
 - Sem analytics nem cookies. A CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.

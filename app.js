@@ -170,7 +170,7 @@ function lookup() {
 
 async function load() {
   try {
-    const res = await fetch('diceware-ptbr.txt', { cache: 'force-cache' });
+    const res = await fetch('diceware-ptbr.txt');
     if (!res.ok) throw new Error(res.status);
     const text = await res.text();
     words = text.trim().split('\n').map((line) => {
