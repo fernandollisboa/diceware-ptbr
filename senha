@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# senha: frase-senha diceware com palavras em português.
+# uso: senha [-n PALAVRAS] [-s SEPARADOR]
+# A lista é procurada ao lado do script, ou em $DICEWARE_PTBR.
+set -euo pipefail
+
+n=6
+sep=-
+while getopts ":n:s:h" opt; do
+  case $opt in
+    n) n=$OPTARG ;;
+    s) sep=$OPTARG ;;
+    *) echo "uso: senha [-n palavras] [-s separador]" >&2; exit 2 ;;
+  esac
+done
+
+[[ $n =~ ^[0-9]+$ && $n -ge 1 ]] || { echo "senha: -n precisa ser um número >= 1" >&2; exit 2; }
+
+list=${DICEWARE_PTBR:-$(dirname "$(readlink -f "$0")")/diceware-ptbr.txt}
+[[ -r $list ]] || { echo "senha: lista não encontrada em $list" >&2; exit 1; }
+
+cut -f2 "$list" | shuf -r -n "$n" --random-source=/dev/urandom | paste -sd "$sep"

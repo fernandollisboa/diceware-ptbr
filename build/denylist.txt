@@ -1,0 +1,31 @@
+# Palavras removidas da lista. Plurais e variacoes de genero (o/a, s, es)
+# tambem sao removidos automaticamente pelo make.py.
+
+# palavroes e vulgaridades
+porra caralho merda buceta boceta puta puto putaria viado veado bosta cacete
+foder fodido foda xoxota boquete bunda bundinha bundona bumbum piroca pinto rola
+cuzao pentelhos sacanagem safadeza
+puteiro escroto perereca suruba gostosona bacanal bixa titica
+
+# conteudo sexual
+transar sexo sexual sexy porno nudez orgasmo coito gozar gozo chupar chupa chupada
+bissexual
+anal vagina vaginal vulva genital genitais esperma ejacular masturbar copular fornicar sodomia sodomita fetiche erotismo stripper strip lingerie nuas bordel cafetina meretriz devasso viagra mamilo gonorreia
+
+# escatologico
+cagar caga mijar mijo peidar peido fecal
+fezes defecar diarreia dejetos enema
+
+# insultos e termos usados como ofensa
+otario vadia vagabunda idiota idiotice imbecil cretino babaca corno chifrudo
+burro gordo mongo mongol bicha bichona macaco aleijar bastardo
+cadela boiola cornudo balofo demente calhorda
+
+# raca, etnia e grupos (evita combinacoes infelizes)
+negro judeu cigano ariano escravo nazi nazista nazismo
+crioulo mulato neguinho negrinho travesti
+
+# violencia, morte, drogas
+estupro estuprar matar morte morto suicidio suicida suicidar assassino aborto
+cocaina droga drogado drogar crack sida ganja dopar
+pedofilia pederasta decapitar degolar asfixiar balear esfaquear apunhalar punhalada estripar esfolar linchar mutilar massacrar espancar violar violentar torturar enforcar enforcado overdose ecstasy cetamina oxicodona dealer

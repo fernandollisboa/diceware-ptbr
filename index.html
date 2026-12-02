@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Diceware PT-BR</title>
+<meta name="description" content="Gerador de frases-senha com palavras em português. Tudo roda no seu navegador, nada é enviado.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%230f766e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='22' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <p class="eyebrow">diceware-ptbr</p>
+    <h1>Frases-senha em português</h1>
+    <p class="lede">Palavras sorteadas de uma lista de 7776. Seis delas dão ~77 bits, o mesmo nível da lista da EFF: fácil de lembrar, inviável de adivinhar.</p>
+  </header>
+
+  <section class="card result" aria-label="Sua frase-senha">
+    <div id="phrase" class="phrase" aria-live="polite" aria-atomic="true">
+      <span class="loading">carregando lista…</span>
+    </div>
+    <div class="actions">
+      <button id="gen" class="btn primary" type="button" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Gerar outra
+      </button>
+      <button id="copy" class="btn" type="button" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="copy-label">Copiar</span>
+      </button>
+    </div>
+    <div class="strength">
+      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+      <p id="bits" class="bits"></p>
+    </div>
+  </section>
+
+  <section class="card controls" aria-label="Opções">
+    <div class="field">
+      <span class="label" id="count-label">Palavras</span>
+      <div class="stepper" role="group" aria-labelledby="count-label">
+        <button type="button" id="minus" aria-label="Uma palavra a menos">−</button>
+        <output id="count" aria-live="polite">6</output>
+        <button type="button" id="plus" aria-label="Uma palavra a mais">+</button>
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend class="label">Separador</legend>
+      <div class="seg">
+        <label><input type="radio" name="sep" value="-" checked><span>hífen</span></label>
+        <label><input type="radio" name="sep" value=" "><span>espaço</span></label>
+        <label><input type="radio" name="sep" value="."><span>ponto</span></label>
+        <label><input type="radio" name="sep" value="_"><span>sublinhado</span></label>
+      </div>
+    </fieldset>
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="caps"><span>Iniciais maiúsculas</span></label>
+      <label class="check"><input type="checkbox" id="digit"><span>Incluir um número</span></label>
+      <label class="check"><input type="checkbox" id="codes" checked><span>Mostrar dados</span></label>
+    </div>
+    <p class="hint">Maiúscula e número existem só para sites que exigem. A força vem das palavras.</p>
+  </section>
+
+  <section class="card dice" aria-labelledby="dice-title">
+    <h2 id="dice-title">Com dados de verdade</h2>
+    <p>Quer sortear sem depender de computador? Jogue cinco dados (ou um dado cinco vezes) para cada palavra e procure o número na lista. Ou digite os números aqui:</p>
+    <label for="rolls" class="sr-only">Números dos dados, cinco por palavra</label>
+    <input id="rolls" type="text" inputmode="numeric" placeholder="ex.: 11111 34521 66666" autocomplete="off" spellcheck="false">
+    <p id="lookup" class="lookup" aria-live="polite"></p>
+    <p class="download"><a href="diceware-ptbr.txt" download>Baixar a lista (.txt)</a></p>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">Como funciona</h2>
+    <dl>
+      <dt>Sorteio</dt>
+      <dd><code>crypto.getRandomValues</code> do navegador, com amostragem por rejeição para não ter viés entre as palavras.</dd>
+      <dt>Nada sai daqui</dt>
+      <dd>Sem analytics, sem cookies. A política de segurança da página (CSP) bloqueia qualquer envio de dados. Depois de carregada, funciona offline.</dd>
+      <dt>A lista</dt>
+      <dd>7776 palavras comuns do português brasileiro, de 4 a 9 letras, sem acentos e sem palavrões. A ordem de frequência vem das legendas do OpenSubtitles (<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>), conferida com o dicionário do LibreOffice (<a href="https://github.com/pythonprobr/palavras">pythonprobr/palavras</a>).</dd>
+      <dt>Senha mestra</dt>
+      <dd>Use 6 palavras ou mais e não troque nenhuma depois do sorteio. Escolher “a que soa melhor” tira aleatoriedade.</dd>
+      <dt>No terminal</dt>
+      <dd><code>cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -sd-</code></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <a href="https://github.com/fernandollisboa/diceware-ptbr">Código no GitHub</a>
+    <span>código MIT · lista CC BY-SA 4.0</span>
+  </footer>
+</main>
+</body>
+</html>
