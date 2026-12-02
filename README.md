@@ -23,9 +23,13 @@ O cálculo já assume que o atacante conhece a lista inteira. A segurança vem d
 
 ## Site
 
-Página estática, sem dependências e sem build. O sorteio usa `crypto.getRandomValues` com amostragem por rejeição. Não tem analytics nem cookies, e a CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.
+Página estática no visual de nota fiscal do [tô lisa](https://tolisa.com.br/), sem dependências e sem build.
 
-Também dá para digitar os números de dados físicos e ver as palavras correspondentes.
+- Sorteio com `crypto.getRandomValues` e amostragem por rejeição (sem viés entre as palavras).
+- De 3 a 12 palavras, separadas por hífen, ponto ou vírgula.
+- Opções de maiúsculas, número e símbolo para sites que exigem. O número e o símbolo grudam no fim de uma palavra sorteada e entram na conta de bits.
+- Mostra os números dos dados de cada palavra e converte números de dados físicos em palavras.
+- Sem analytics nem cookies. A CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.
 
 Rodar localmente:
 
@@ -37,7 +41,7 @@ python3 -m http.server   # e abra http://localhost:8000
 
 ```sh
 ./senha            # 6 palavras separadas por hífen
-./senha -n 7 -s ' '
+./senha -n 7 -s .
 ```
 
 Ou direto, só com coreutils:
@@ -66,4 +70,4 @@ python3 build/make.py pt_br_full.txt palavras.txt build/denylist.txt diceware-pt
 
 ## Licença
 
-Código sob MIT. A lista é derivada do conteúdo do FrequencyWords (CC BY-SA 4.0) e é distribuída sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Código sob MIT. A fonte [VT323](https://fonts.google.com/specimen/VT323) (Peter Hull) vai junto em `fonts/`, sob a [SIL OFL 1.1](fonts/VT323-OFL.txt). A lista é derivada do conteúdo do FrequencyWords (CC BY-SA 4.0) e é distribuída sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
