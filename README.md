@@ -2,7 +2,7 @@
 
 Gerador de frases-senha com palavras em português, no estilo da [lista longa da EFF](https://www.eff.org/dice).
 
-**Site:** https://fernandollisboa.github.io/diceware-ptbr/
+**Site:** https://senhas.tolisa.com.br/
 
 ```
 bacano-forrar-singelo-nadadeira-cabresto-marinar
