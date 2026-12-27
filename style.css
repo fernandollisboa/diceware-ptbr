@@ -82,7 +82,6 @@ h1 {
   line-height: 1.1;
   letter-spacing: -.02em;
 }
-.lede { margin: 12px 0 0; color: var(--muted); max-width: 56ch; }
 
 h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
 
