@@ -54,59 +54,150 @@
     return cola;
   }
 
-  function linha(i, ordem, animar) {
+  function linha(i) {
     const li = el('div', 'linha'), dados = el('div', 'dados');
     const codigo = lista[st.picks[i]].code;
-    let ultimo = 0;
-    [...codigo].forEach((c, k) => {
-      const vaga = el('div', 'vaga'), dado = el('div', 'dado'), n = Number(c), r = solto(-13, 13);
+    [...codigo].forEach((c) => {
+      const vaga = el('div', 'vaga'), dado = el('div', 'dado'), r = solto(-13, 13);
       vaga.style.setProperty('--r', r + 'deg');
       vaga.style.setProperty('--x', solto(-1, 1) + 'px');
       vaga.style.setProperty('--y', solto(-4, 4) + 'px');
       for (let p = 0; p < 9; p++) dado.append(el('i'));
-      cara(dado, n);
+      cara(dado, Number(c));
       vaga.append(dado);
       dados.append(vaga);
-      if (animar) ultimo = Math.max(ultimo, joga(vaga, dado, n, r, ordem * Math.min(35, 210 / st.n) + k * 12 + solto(0, 30)));
     });
-    const cola = fita(CORES[i % CORES.length]);
-    if (animar) {
-      cola.classList.add('saindo');
-      cola.style.setProperty('--sai', ultimo + 'ms');
-    }
-    li.append(dados, cola);
+    li.append(dados, fita(CORES[i % CORES.length]));
     return li;
   }
 
-  // o dado vem da mão (embaixo), bate na mesa, quica duas vezes e assenta
-  function joga(vaga, dado, n, r, espera) {
-    const vez = rodada, dura = solto(380, 480), x = solto(60, 260), y = solto(260, 420), giro = solto(400, 800);
-    const t = (dx, dy, g) => `translate(${dx}px, ${dy}px) rotate(${r - g}deg)`;
-    dado.animate([
-      { transform: t(x, y, giro), opacity: 0, easing: 'cubic-bezier(.2,.5,.6,1)' },
-      { transform: t(x * .4, y * .1 - 50, giro * .4), opacity: 1, offset: .32, easing: 'cubic-bezier(.5,0,.9,.6)' },
-      { transform: t(x * .12, 0, 90), offset: .55, easing: 'cubic-bezier(.15,.7,.4,1)' },
-      { transform: t(x * .05, -13, 40), offset: .7, easing: 'cubic-bezier(.6,.1,.85,.5)' },
-      { transform: t(0, 0, 10), offset: .84, easing: 'cubic-bezier(.15,.7,.4,1)' },
-      { transform: t(0, -4, 4), offset: .92, easing: 'cubic-bezier(.6,.1,.85,.5)' },
-      { transform: t(0, 0, 0) },
-    ], { duration: dura, delay: espera, fill: 'backwards' });
-    vaga.classList.add('voando');
-    vaga.style.setProperty('--cai', espera + dura * .5 + 'ms');
-    // troca de cara no ar e para na sorteada antes de assentar
-    cara(dado, 1 + Math.floor(solto(0, 6)));
-    for (let q = 1; q <= 5; q++) {
-      setTimeout(() => { if (vez === rodada) cara(dado, q === 5 ? n : 1 + Math.floor(solto(0, 6))); }, espera + dura * .16 * q);
-    }
-    return espera + dura;
+  // cada jeito diz quando o dado sai (espera), quanto dura, em que ponto encosta na mesa (pousa) e o caminho.
+  // d: k = posição na linha, i = linha, cx/cy = distância até o meio da mesa, larg = largura da mesa
+  // t(dx, dy, giro, escala) termina sempre em t(0, 0, 0): parado no lugar
+  const SOBE = 'cubic-bezier(.15,.7,.4,1)', DESCE = 'cubic-bezier(.6,.1,.85,.5)';
+  const JEITOS = {
+    // vem da mão, bate na mesa, quica duas vezes e assenta
+    arremesso(d, t) {
+      const x = solto(60, 260), y = solto(260, 420), g = solto(400, 800);
+      return {
+        espera: d.i * Math.min(35, 210 / st.n) + d.k * 12 + solto(0, 30), dura: solto(380, 480), pousa: .5,
+        quadros: [
+          { transform: t(x, y, g), opacity: 0, easing: 'cubic-bezier(.2,.5,.6,1)' },
+          { transform: t(x * .4, y * .1 - 50, g * .4), opacity: 1, offset: .32, easing: 'cubic-bezier(.5,0,.9,.6)' },
+          { transform: t(x * .12, 0, 90), offset: .55, easing: SOBE },
+          { transform: t(x * .05, -13, 40), offset: .7, easing: DESCE },
+          { transform: t(0, 0, 10), offset: .84, easing: SOBE },
+          { transform: t(0, -4, 4), offset: .92, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // todos juntos na mão, chacoalham no meio da mesa e se espalham
+    chacoalha(d, t) {
+      const x = d.cx + solto(-34, 34), y = d.cy + solto(-28, 28), g = solto(120, 400);
+      const treme = [1, -1, 1, -1, 1].map((l, q) => ({
+        transform: t(x + l * 22 + solto(-6, 6), y + (q % 2 ? -16 : 10) + solto(-6, 6), g + l * solto(20, 90)),
+        offset: .1 + q * .1, easing: 'ease-in-out',
+      }));
+      return {
+        espera: solto(0, 40), dura: solto(760, 840), pousa: .8,
+        quadros: [
+          { transform: t(x, y, g), opacity: 0 }, { ...treme[0], opacity: 1 }, ...treme.slice(1),
+          { transform: t(0, 0, 25), offset: .82, easing: SOBE },
+          { transform: t(0, -7, 8), offset: .91, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // cai de cima da mesa, vindo na direção de quem olha, e dá um baque
+    queda(d, t) {
+      const g = solto(-160, 160);
+      return {
+        espera: solto(0, 260), dura: solto(360, 440), pousa: .4,
+        quadros: [
+          { transform: t(solto(-20, 20), -60, g, 3.2), opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
+          { opacity: 1, offset: .25 },
+          { transform: t(0, 0, g * .15, .9), offset: .5, easing: SOBE },
+          { transform: t(0, -5, g * .06, 1.18), offset: .72, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // cada linha entra rolando pela direita, rente à mesa, e vai perdendo força
+    rolando(d, t) {
+      return {
+        espera: d.i * Math.min(45, 270 / st.n) + d.k * 40, dura: solto(500, 560), pousa: .6,
+        quadros: [
+          { transform: t(d.larg, 0, -720), opacity: 0, easing: 'cubic-bezier(.15,.6,.3,1)' },
+          { opacity: 1, offset: .12 },
+          { transform: t(-3, 0, 12), offset: .88, easing: 'ease-out' },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // não sai do lugar: as caras vão trocando e param uma coluna de cada vez
+    roleta(d, t) {
+      return {
+        espera: 0, dura: 260 + d.k * 90 + d.i * Math.min(20, 120 / st.n), pousa: 0, trocas: 5 + d.k * 2,
+        quadros: [
+          { transform: t(0, 0, 0) },
+          { transform: t(0, 0, 0), offset: .8, easing: SOBE },
+          { transform: t(0, -8, 0, 1.12), offset: .9, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+  };
+
+  // anima linhas que já estão na mesa; as caras certas já estão nelas, então o fim é sempre o sorteado
+  function anima(linhas) {
+    if (parado.matches) return;
+    const jeito = JEITOS[document.querySelector('input[name="jeito"]:checked').value];
+    const mesa = $('mesa').getBoundingClientRect(), vez = rodada;
+    const medidas = linhas.map((li) => [...li.querySelectorAll('.vaga')].map((v) => v.getBoundingClientRect()));
+    let fim = 0;
+    linhas.forEach((li, i) => {
+      const codigo = lista[st.picks[[...$('mesa').children].indexOf(li)]].code;
+      let ultimo = 0;
+      li.querySelectorAll('.vaga').forEach((vaga, k) => {
+        const dado = vaga.firstChild, m = medidas[i][k], n = Number(codigo[k]);
+        const r = parseFloat(vaga.style.getPropertyValue('--r'));
+        const t = (dx, dy, g, e = 1) => `translate(${dx}px, ${dy}px) rotate(${r - g}deg) scale(${e})`;
+        const { espera, dura, pousa, quadros, trocas = 5 } = jeito({
+          i, k, larg: mesa.width,
+          cx: mesa.left + mesa.width / 2 - m.left - m.width / 2,
+          cy: mesa.top + mesa.height / 2 - m.top - m.height / 2,
+        }, t);
+        dado.animate(quadros, { duration: dura, delay: espera, fill: 'backwards' });
+        vaga.classList.add('voando');
+        vaga.style.setProperty('--cai', espera + dura * pousa + 'ms');
+        // troca de cara no caminho e para na sorteada antes de assentar
+        cara(dado, 1 + Math.floor(solto(0, 6)));
+        for (let q = 1; q <= trocas; q++) {
+          setTimeout(() => { if (vez === rodada) cara(dado, q === trocas ? n : 1 + Math.floor(solto(0, 6))); }, espera + dura * .8 * q / trocas);
+        }
+        ultimo = Math.max(ultimo, espera + dura);
+      });
+      const cola = li.querySelector('.cola');
+      cola.classList.add('saindo');
+      cola.style.setProperty('--sai', ultimo + 'ms');
+      fim = Math.max(fim, ultimo + 160);
+    });
+    // a senha inteira só aparece depois da última fitinha
+    const lida = $('lida');
+    lida.classList.remove('chegando');
+    void lida.offsetWidth;
+    lida.style.setProperty('--fim', fim + 'ms');
+    lida.classList.add('chegando');
   }
 
   function jogar() {
     rodada++;
     st.picks = Array.from({ length: st.n }, () => randInt(TAMANHO));
     extras();
-    $('mesa').replaceChildren(...st.picks.map((_, i) => linha(i, i, !parado.matches)));
+    $('mesa').replaceChildren(...st.picks.map((_, i) => linha(i)));
     escreve();
+    anima([...$('mesa').children]);
   }
 
   function muda(n) {
@@ -114,12 +205,15 @@
     if (n === st.n) return;
     st.n = n;
     while (st.picks.length > n) { st.picks.pop(); $('mesa').lastChild.remove(); }
+    const novas = [];
     while (st.picks.length < n) {
       st.picks.push(randInt(TAMANHO));
-      $('mesa').append(linha(st.picks.length - 1, 0, !parado.matches));
+      novas.push(linha(st.picks.length - 1));
+      $('mesa').append(novas.at(-1));
     }
     if (st.digit.at >= n || st.symbol.at >= n) extras();
     escreve();
+    if (novas.length) anima(novas);
   }
 
   // só os textos: mexer numa opção não joga os dados de novo
@@ -127,7 +221,8 @@
     [...$('mesa').children].forEach((li, i) => {
       li.querySelector('.fita').textContent = palavra(i);
     });
-    $('lida').textContent = senha();
+    // <wbr> deixa quebrar a linha depois do separador sem entrar na senha
+    $('lida').replaceChildren(...st.picks.flatMap((_, i) => i ? [sep(), el('wbr'), palavra(i)] : [palavra(i)]));
     $('conta').textContent = st.n + ' palavras';
     $('menos').disabled = st.n <= MIN;
     $('mais').disabled = st.n >= MAX;
@@ -203,6 +298,7 @@
     $('menos').addEventListener('click', () => muda(st.n - 1));
     $('mais').addEventListener('click', () => muda(st.n + 1));
     document.querySelectorAll('.ajustes input').forEach((e) => e.addEventListener('change', escreve));
+    document.querySelectorAll('.jeitos input').forEach((e) => e.addEventListener('change', jogar));
     $('rolls').addEventListener('input', procura);
     jogar();
   }

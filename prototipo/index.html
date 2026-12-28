@@ -19,13 +19,23 @@
   </header>
 
   <section class="mesa" aria-label="Sua frase-senha">
-    <p id="lida" class="sr" aria-live="polite"></p>
     <div id="mesa" aria-hidden="true"></div>
+    <p id="lida" aria-live="polite"></p>
     <p id="erro" role="alert" hidden></p>
     <div class="acoes">
       <button id="jogar" class="forte" type="button" disabled>joga de novo</button>
       <button id="copiar" type="button" disabled>copiar</button>
     </div>
+    <fieldset class="jeitos">
+      <legend>jeito de jogar (só no protótipo)</legend>
+      <div class="seg">
+        <label><input type="radio" name="jeito" value="arremesso" checked><span>arremesso</span></label>
+        <label><input type="radio" name="jeito" value="chacoalha"><span>chacoalha</span></label>
+        <label><input type="radio" name="jeito" value="queda"><span>do alto</span></label>
+        <label><input type="radio" name="jeito" value="rolando"><span>rolando</span></label>
+        <label><input type="radio" name="jeito" value="roleta"><span>roleta</span></label>
+      </div>
+    </fieldset>
   </section>
 
   <section class="ajustes" aria-label="Opções">

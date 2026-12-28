@@ -50,6 +50,8 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 .dado.um i.on { width: 8px; height: 8px; background: #b3221f; }
 
 /* fitinha de rotuladora: plástico colorido, letra branca em relevo */
+#lida { min-height: 2.5em; margin: 10px 0 0; font-size: 20px; line-height: 1.25; color: var(--fraco); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+#lida.chegando { animation: chega .15s var(--fim) both; }
 .fita {
   display: inline-block; padding: 1px 10px 2px; white-space: pre;
   font-size: 27px; line-height: 30px; letter-spacing: 1.5px; color: #fff;
@@ -95,6 +97,10 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
 .seg span { display: grid; place-items: center; padding: 6px 4px; min-height: 44px; background: transparent; color: var(--claro); border-color: var(--fraco); box-shadow: none; }
 .seg input:checked + span { background: var(--osso); color: var(--tinta); border-color: var(--tinta); box-shadow: inset 0 -4px 0 var(--ambar); }
 .seg input:focus-visible + span { outline: 3px dashed var(--claro); outline-offset: 3px; }
+
+.jeitos .seg { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.jeitos label { grid-column: span 2; }
+.jeitos label:nth-child(n+4) { grid-column: span 3; }
 
 .casa p { margin: 8px 0; }
 #rolls { width: 100%; font: inherit; font-size: 26px; padding: 8px 12px; color: var(--tinta); background: var(--osso); border: 2px solid var(--tinta); border-radius: 6px; }
