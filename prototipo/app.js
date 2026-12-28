@@ -72,7 +72,7 @@
   }
 
   // cada jeito diz quando o dado sai (espera), quanto dura, em que ponto encosta na mesa (pousa) e o caminho.
-  // d: k = posição na linha, i = linha, cx/cy = distância até o meio da mesa, larg = largura da mesa
+  // d: k = posição na linha, i = linha, cx/cy = distância até o meio da mesa, larg/alt = tamanho da mesa
   // t(dx, dy, giro, escala) termina sempre em t(0, 0, 0): parado no lugar
   const SOBE = 'cubic-bezier(.15,.7,.4,1)', DESCE = 'cubic-bezier(.6,.1,.85,.5)';
   const JEITOS = {
@@ -147,12 +147,101 @@
         ],
       };
     },
+    // o copo chacoalha no meio da mesa, vira e despeja
+    copo(d, t) {
+      const x = d.cx - 46 + solto(-8, 8), y = d.cy + solto(-14, 14), g = solto(200, 520);
+      return {
+        espera: 470 + d.i * Math.min(12, 72 / st.n) + solto(0, 70), dura: solto(440, 520), pousa: .55,
+        quadros: [
+          { transform: t(x, y, g, .7), opacity: 0, easing: 'cubic-bezier(.2,.6,.5,1)' },
+          { opacity: 1, offset: .08 },
+          { transform: t(0, 0, 60), offset: .6, easing: SOBE },
+          { transform: t(0, -9, 20), offset: .78, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // chacoalha, mas a mão solta uma linha de cada vez: o resto continua tremendo
+    suspense(d, t) {
+      const solta = 300 + d.i * Math.min(110, 660 / st.n), dura = solta + 300, g = solto(120, 300);
+      const x = d.cx + solto(-30, 30), y = d.cy + solto(-24, 24), passos = Math.round(solta / 75);
+      return {
+        espera: d.k * 10, dura, pousa: (solta + 200) / dura, trocas: passos + 2, para: (solta + 220) / dura,
+        quadros: [
+          { transform: t(x, y, g), opacity: 0 },
+          ...Array.from({ length: passos }, (_, q) => ({
+            transform: t(x + (q % 2 ? -18 : 18) + solto(-5, 5), y + solto(-14, 14), g + solto(-60, 60)),
+            opacity: 1, offset: (q + 1) / passos * solta / dura, easing: 'ease-in-out',
+          })),
+          { transform: t(0, 0, 20), offset: (solta + 210) / dura, easing: SOBE },
+          { transform: t(0, -6, 6), offset: (solta + 255) / dura, easing: DESCE },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // caem espalhados pela mesa toda, param, e aí deslizam cada um pro seu lugar
+    arruma(d, t) {
+      const x = d.cx + solto(-.42, .42) * d.larg, y = d.cy + solto(-.42, .42) * d.alt, g = solto(-170, 170);
+      return {
+        espera: solto(0, 60), dura: 1000 + d.i * Math.min(20, 120 / st.n), pousa: .85, trocas: 4, para: .34,
+        quadros: [
+          { transform: t(x + solto(20, 90), y + solto(120, 220), g + 400), opacity: 0, easing: 'cubic-bezier(.2,.5,.6,1)' },
+          { opacity: 1, offset: .08 },
+          { transform: t(x, y, g + 30), offset: .26, easing: SOBE },
+          { transform: t(x, y - 9, g + 10), offset: .32, easing: DESCE },
+          { transform: t(x, y, g), offset: .38 },
+          { transform: t(x, y, g), offset: .58, easing: 'cubic-bezier(.6,0,.2,1)' },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // giram no lugar feito pião, perdem força, bambeiam e tombam
+    piao(d, t) {
+      const g = (d.k % 2 ? -1 : 1) * solto(1300, 1700);
+      return {
+        espera: solto(0, 60), dura: solto(620, 900), pousa: 0, trocas: 7, para: .7,
+        quadros: [
+          { transform: t(0, 0, g, 1.15), easing: 'cubic-bezier(.1,.5,.4,1)' },
+          { transform: t(0, 0, -16, 1.08), offset: .76, easing: 'ease-in-out' },
+          { transform: t(0, 0, 10, 1.03), offset: .88, easing: 'ease-in-out' },
+          { transform: t(0, 0, 0) },
+        ],
+      };
+    },
+    // uma onda na diagonal vira os dados um por um, feito dominó
+    domino(d, t) {
+      const vira = (l) => t(0, l ? 0 : -6, 0) + ` scaleX(${l})`;
+      return {
+        espera: (d.k + d.i * Math.min(1, 6 / st.n)) * 45, dura: 360, pousa: 0, trocas: 3, para: .75,
+        quadros: [
+          { transform: vira(1), easing: 'ease-in' }, { transform: vira(0), offset: .25, easing: 'ease-out' },
+          { transform: vira(1), offset: .5, easing: 'ease-in' }, { transform: vira(0), offset: .75, easing: 'ease-out' },
+          { transform: vira(1) },
+        ],
+      };
+    },
   };
+
+  // o copo em si, por cima dos dados
+  function mexeCopo() {
+    const copo = $('copo'), mesa = $('mesa'), t = (x, y, g) => `translate(${x}px, ${y}px) rotate(${g}deg)`;
+    copo.style.left = mesa.offsetLeft + mesa.offsetWidth / 2 + 'px';
+    copo.style.top = mesa.offsetTop + mesa.offsetHeight / 2 + 'px';
+    copo.animate([
+      { transform: t(0, 40, 0), opacity: 0 }, { transform: t(16, -8, 14), opacity: 1, offset: .1 },
+      { transform: t(-16, 6, -14), offset: .19 }, { transform: t(16, -8, 14), offset: .28 },
+      { transform: t(-14, 4, -12), offset: .37 }, { transform: t(6, -6, 10), offset: .43, easing: 'ease-in' },
+      { transform: t(4, 0, -105), opacity: 1, offset: .53 }, { transform: t(10, -4, -112), opacity: 1, offset: .75, easing: 'ease-in' },
+      { transform: t(90, -20, -80), opacity: 0 },
+    ], { duration: 1000 });
+  }
 
   // anima linhas que já estão na mesa; as caras certas já estão nelas, então o fim é sempre o sorteado
   function anima(linhas) {
     if (parado.matches) return;
-    const jeito = JEITOS[document.querySelector('input[name="jeito"]:checked').value];
+    const nome = document.querySelector('input[name="jeito"]:checked').value, jeito = JEITOS[nome];
+    $('copo').getAnimations().forEach((a) => a.cancel());
+    if (nome === 'copo') mexeCopo();
     const mesa = $('mesa').getBoundingClientRect(), vez = rodada;
     const medidas = linhas.map((li) => [...li.querySelectorAll('.vaga')].map((v) => v.getBoundingClientRect()));
     let fim = 0;
@@ -163,8 +252,8 @@
         const dado = vaga.firstChild, m = medidas[i][k], n = Number(codigo[k]);
         const r = parseFloat(vaga.style.getPropertyValue('--r'));
         const t = (dx, dy, g, e = 1) => `translate(${dx}px, ${dy}px) rotate(${r - g}deg) scale(${e})`;
-        const { espera, dura, pousa, quadros, trocas = 5 } = jeito({
-          i, k, larg: mesa.width,
+        const { espera, dura, pousa, quadros, trocas = 5, para = .8 } = jeito({
+          i, k, larg: mesa.width, alt: mesa.height,
           cx: mesa.left + mesa.width / 2 - m.left - m.width / 2,
           cy: mesa.top + mesa.height / 2 - m.top - m.height / 2,
         }, t);
@@ -174,7 +263,7 @@
         // troca de cara no caminho e para na sorteada antes de assentar
         cara(dado, 1 + Math.floor(solto(0, 6)));
         for (let q = 1; q <= trocas; q++) {
-          setTimeout(() => { if (vez === rodada) cara(dado, q === trocas ? n : 1 + Math.floor(solto(0, 6))); }, espera + dura * .8 * q / trocas);
+          setTimeout(() => { if (vez === rodada) cara(dado, q === trocas ? n : 1 + Math.floor(solto(0, 6))); }, espera + dura * para * q / trocas);
         }
         ultimo = Math.max(ultimo, espera + dura);
       });

@@ -32,7 +32,15 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 :focus-visible { outline: 3px dashed var(--claro); outline-offset: 3px; }
 
 /* mesa: uma linha por palavra, cinco dados e a fitinha */
-.mesa { --d: 27px; margin-top: 20px; }
+.mesa { --d: 27px; margin-top: 20px; position: relative; }
+/* copo de couro, boca pra cima: só aparece no jeito "copo" */
+#copo {
+  position: absolute; z-index: 5; width: 84px; height: 96px; margin: -48px 0 0 -42px; opacity: 0; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+  background:
+    linear-gradient(#d9a45f 0 10px, #3a1a0e 10px 13px, transparent 13px 78px, #3a1a0e 78px 81px, transparent 81px),
+    linear-gradient(90deg, #6e2f1a, #a04a2a 35%, #7d3720 65%, #4d2010);
+}
 .linha { display: flex; align-items: center; gap: 12px; height: 46px; }
 .dados { display: flex; gap: 4px; flex: none; }
 .vaga { position: relative; width: var(--d); height: var(--d); translate: var(--x) var(--y); }
@@ -98,9 +106,7 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
 .seg input:checked + span { background: var(--osso); color: var(--tinta); border-color: var(--tinta); box-shadow: inset 0 -4px 0 var(--ambar); }
 .seg input:focus-visible + span { outline: 3px dashed var(--claro); outline-offset: 3px; }
 
-.jeitos .seg { grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.jeitos label { grid-column: span 2; }
-.jeitos label:nth-child(n+4) { grid-column: span 3; }
+.jeitos .seg { gap: 8px; }
 
 .casa p { margin: 8px 0; }
 #rolls { width: 100%; font: inherit; font-size: 26px; padding: 8px 12px; color: var(--tinta); background: var(--osso); border: 2px solid var(--tinta); border-radius: 6px; }
