@@ -37,7 +37,7 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 .dados { display: flex; gap: 4px; flex: none; }
 .vaga { position: relative; width: var(--d); height: var(--d); translate: var(--x) var(--y); }
 .vaga::before { content: ""; position: absolute; inset: 0; border-radius: 6px; background: var(--sombra); translate: 3px 4px; rotate: var(--r); }
-.voando::before { animation: chega .2s var(--cai) both; }
+.voando::before { animation: chega .12s var(--cai) both; }
 @keyframes chega { from { opacity: 0; } }
 .dado {
   position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: 6px; padding: 3px;
@@ -58,9 +58,8 @@ header p { margin: 4px 0 0; color: var(--fraco); }
   clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 35%, 100% 70%, calc(100% - 1px) 100%, 0 100%, 2px 60%, 0 30%);
 }
 .cola { rotate: var(--r); filter: drop-shadow(2px 3px 0 var(--sombra)); }
-.saindo .fita { animation: sai .32s steps(9) var(--sai) backwards; }
+.saindo .fita { animation: sai .16s steps(6) var(--sai) backwards; }
 @keyframes sai { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.fita em { font-style: normal; opacity: .8; }
 
 button, .seg span {
   font: inherit; font-size: 23px; line-height: 1; color: var(--tinta); background: var(--osso);

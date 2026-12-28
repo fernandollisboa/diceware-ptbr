@@ -1,7 +1,7 @@
 'use strict';
 {
   const TAMANHO = 7776, MIN = 3, MAX = 12, SIMBOLOS = '!@#$%&*?';
-  const CORES = ['#a82420', '#1d4f8c', '#15703a', '#2b2b2b', '#8a5200', '#7a2a6b'];
+  const CORES = ['#a82420', '#1d4f8c', '#2b2b2b'];
   const PONTOS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   const $ = (id) => document.getElementById(id);
   const parado = matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,7 +67,7 @@
       cara(dado, n);
       vaga.append(dado);
       dados.append(vaga);
-      if (animar) ultimo = Math.max(ultimo, joga(vaga, dado, n, r, ordem * Math.min(90, 540 / st.n) + k * 25 + solto(0, 60)));
+      if (animar) ultimo = Math.max(ultimo, joga(vaga, dado, n, r, ordem * Math.min(35, 210 / st.n) + k * 12 + solto(0, 30)));
     });
     const cola = fita(CORES[i % CORES.length]);
     if (animar) {
@@ -80,7 +80,7 @@
 
   // o dado vem da mão (embaixo), bate na mesa, quica duas vezes e assenta
   function joga(vaga, dado, n, r, espera) {
-    const vez = rodada, dura = solto(620, 800), x = solto(60, 260), y = solto(260, 420), giro = solto(400, 800);
+    const vez = rodada, dura = solto(380, 480), x = solto(60, 260), y = solto(260, 420), giro = solto(400, 800);
     const t = (dx, dy, g) => `translate(${dx}px, ${dy}px) rotate(${r - g}deg)`;
     dado.animate([
       { transform: t(x, y, giro), opacity: 0, easing: 'cubic-bezier(.2,.5,.6,1)' },
@@ -125,7 +125,7 @@
   // só os textos: mexer numa opção não joga os dados de novo
   function escreve() {
     [...$('mesa').children].forEach((li, i) => {
-      li.querySelector('.fita').replaceChildren(palavra(i), ...(i < st.n - 1 ? [el('em', '', sep())] : []));
+      li.querySelector('.fita').textContent = palavra(i);
     });
     $('lida').textContent = senha();
     $('conta').textContent = st.n + ' palavras';
