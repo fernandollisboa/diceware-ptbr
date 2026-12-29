@@ -34,6 +34,9 @@
 +imperatriz +hierofante +enamorados +papisa +pendurado +julgamento +arcano +cartomante +ascendente +astrologia
 +netuno +urano +marte
 
+# misticismo e festa
++benzedeira +mandinga +figa +eclipse +ciranda +arraial +sinuca
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -175,3 +178,4 @@ palmeira occipital adrenal dermatite difteria distrofia eczema enfisema glicemia
 peridural propano sarcoma sinusal cranial maximal
 muricoca
 brigue cicuta dinar emir fiorde faquir garbo insone juta merceeiro matrona simiano verdugo
+incutir diorama consorte insidioso iene rublo euro
