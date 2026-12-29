@@ -100,7 +100,7 @@
   // o copo entra, chacoalha, vira e sai; os dados desenhados dentro dele somem quando os de verdade caem
   function mexeCopo() {
     const copo = $('copo'), mesa = $('mesa'), t = (x, y, g) => `translate(${x}px, ${y}px) rotate(${g}deg)`;
-    // na primeira jogada é o copo que estava flutuando que joga, saindo de onde ele está
+    // na primeira jogada é o copo que estava esperando que joga, saindo de onde ele está
     const esperava = copo.classList.contains('esperando');
     const comeco = esperava ? { transform: getComputedStyle(copo).transform, opacity: 1 } : { transform: t(0, 40, 0), opacity: 0 };
     copo.getAnimations({ subtree: true }).forEach((a) => a.cancel());
@@ -169,7 +169,7 @@
     if (!$('convite').hidden) recebe();
   }
 
-  // antes da primeira jogada não tem senha nenhuma: só o copo flutuando, esperando o toque
+  // antes da primeira jogada não tem senha nenhuma: só o copo, esperando o toque
   function convida() {
     trocaCopo();
     $('copo').classList.add('esperando');
