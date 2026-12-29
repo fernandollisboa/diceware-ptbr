@@ -226,6 +226,20 @@
     relogio = setTimeout(descopia, 1800);
   }
 
+  // separa os números de cinco em cinco sozinho e deixa o cursor no mesmo dígito
+  function mascara(e) {
+    const campo = $('rolls'), so = (t) => t.replace(/\D/g, '');
+    const antes = so(campo.value.slice(0, campo.selectionStart)).length;
+    const novo = so(campo.value).replace(/(\d{5})(?=\d)/g, '$1 ');
+    if (novo !== campo.value) {
+      campo.value = novo;
+      let pos = antes + Math.max(0, Math.ceil(antes / 5) - 1);
+      if (e.inputType === 'deleteContentForward' && novo[pos] === ' ') pos++; // senão o Delete empaca no espaço
+      campo.setSelectionRange(pos, pos);
+    }
+    procura();
+  }
+
   function procura() {
     const d = $('rolls').value.replace(/\D/g, ''), achadas = [];
     for (let i = 0; i < d.length; i += 5) {
@@ -258,7 +272,7 @@
     $('menos').addEventListener('click', () => muda(st.n - 1));
     $('mais').addEventListener('click', () => muda(st.n + 1));
     document.querySelectorAll('.ajustes input').forEach((e) => e.addEventListener('change', escreve));
-    $('rolls').addEventListener('input', procura);
+    $('rolls').addEventListener('input', mascara);
     jogar();
   }
   abre();
