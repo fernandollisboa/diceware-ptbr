@@ -14,7 +14,7 @@
 +chile +guiana +paraguai +suriname +uruguai +venezuela +caracas +santiago
 
 # comida, bicho e cultura do Brasil
-+rapadura +macaxeira +jerimum +mangaba +siriguela +graviola +pitanga +umbu +cocada +moqueca +buchada +coxinha
++galgo +rapadura +macaxeira +jerimum +mangaba +siriguela +graviola +pitanga +umbu +cocada +moqueca +buchada +coxinha
 +feijoada +brigadeiro +caipirinha +caatinga +mandacaru +cordel +sanfona +zabumba +frevo +maracatu +berimbau
 +forrozeiro +jangadeiro +vaquejada +sertanejo +arretado +oxente +capivara +cangaceiro
 
@@ -144,3 +144,4 @@ alemanha angola bahamas barbados china cingapura dinamarca egito espanha filipin
 hungria irlanda jamaica marrocos nepal noruega palestina portugal senegal turquia galgos peiote pretor
 regicida sebe sepse sufi talmude ulna urze vina visgo zimbro mescalina macular basilar
 xogunato
+xelim
