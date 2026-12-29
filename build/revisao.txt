@@ -38,7 +38,7 @@
 +benzedeira +mandinga +figa +eclipse +ciranda +arraial +sinuca
 
 # mais festa, bicho e fruta
-+quadrilha +truco +rezadeira +pirilampo +vuvuzela +mexerica +carambola +pitomba
++quadrilha +truco +rezadeira +pirilampo +vuvuzela +tangerina +jenipapo +carambola +pitomba
 
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
@@ -184,3 +184,4 @@ brigue cicuta dinar emir fiorde faquir garbo insone juta merceeiro matrona simia
 incutir diorama consorte insidioso iene rublo euro
 andaluz charco comarca dossel mirra sunita xiita
 alcide
+mexerica
