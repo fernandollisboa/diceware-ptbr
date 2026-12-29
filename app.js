@@ -280,4 +280,30 @@
     jogar();
   }
   abre();
+
+  // a fichinha do rodapé vem rolando da beirada esquerda da tela até o lugar dela
+  function rolaFicha() {
+    const f = $('fichinha');
+    f.classList.remove('escondida');
+    if (parado.matches) return;
+    f.getAnimations().forEach((a) => a.cancel());
+    const r = f.getBoundingClientRect(), longe = r.right + 10;
+    const giro = (longe / (Math.PI * r.width)) * 360; // o quanto uma roda desse tamanho gira nessa distância
+    const em = (x) => `translateX(${x}px) rotate(${(x / longe) * giro}deg)`;
+    f.animate([
+      { transform: em(-longe), easing: 'cubic-bezier(.25, .6, .4, 1)' },
+      { transform: em(9), offset: .8, easing: 'ease-in-out' },
+      { transform: em(-3), offset: .92, easing: 'ease-in-out' },
+      { transform: em(0) },
+    ], { duration: 1100 + longe });
+  }
+  $('fichinha').addEventListener('click', rolaFicha);
+  if (!parado.matches) {
+    $('fichinha').classList.add('escondida');
+    new IntersectionObserver(([v], olho) => {
+      if (!v.isIntersecting) return;
+      olho.disconnect();
+      rolaFicha();
+    }, { threshold: 1 }).observe($('fichinha'));
+  }
 }
