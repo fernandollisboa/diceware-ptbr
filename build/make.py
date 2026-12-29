@@ -102,6 +102,8 @@ def main(freq_path, dict_path, deny_path, review_path, out_path):
         sys.exit(f'nao da para incluir: {bad}')
     kept = force + [w for w in kept if w not in force]
     sel = sorted(kept[:N])
+    if len(set(sel)) != N:
+        sys.exit('palavra repetida na lista')
     codes = (''.join(p) for p in itertools.product('123456', repeat=5))
     with open(out_path, 'w', encoding='utf-8') as f:
         for c, w in zip(codes, sel):
