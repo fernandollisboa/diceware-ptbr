@@ -18,6 +18,14 @@
 +feijoada +brigadeiro +caipirinha +caatinga +mandacaru +cordel +sanfona +zabumba +frevo +maracatu +berimbau
 +forrozeiro +jangadeiro +vaquejada +sertanejo +arretado +oxente +capivara +cangaceiro
 
+# mais Brasil
++gambiarra +cafezinho +xaxado +chamego +dengo +xodozinho +pirarucu +sucuri +jararaca +tucano +jabuti +quati
++cutia +piaba +curupira +caipora +vagalume +muricoca +pernilongo +marimbondo +goiabada +canjica +jabuticaba
++quindim +beiju +curau +cajuzinho +mariola +picanha +costelinha +dobradinha +caruru +tucupi +cajueiro
++coqueiral +buriti +juazeiro +carrapicho +cavaquinho +pagode +gafieira +lambada +bloquinho +cambalhota
++piparote +sopapo +bugiganga +trambolho +molecagem +travessura +piripaque +faniquito +siricutico +fricote
++xereta +enxerido +puxadinho +jeitinho +birosca +muamba
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -145,3 +153,11 @@ hungria irlanda jamaica marrocos nepal noruega palestina portugal senegal turqui
 regicida sebe sepse sufi talmude ulna urze vina visgo zimbro mescalina macular basilar
 xogunato
 xelim
+
+# estranhas ou raras, escolhidas uma a uma
+acuidade aduaneiro afasia alabastro alcova ambrosia anglo aorta antraz apoplexia ardil arenito arminho arroio
+azevinho basalto bedel bemol biliar cabal camorra cardo cepo chevron coaxar cotovia verga velocino vedete urdu
+turfa tule tandem sultana sarraceno quark proximal prelado polca plexo pleural parietal omoplata nardo nafta
+mitral melro matiz gentio frugal florete esquife escalope epidural corcel clava cinzel camafeu cadafalso
+borgonha
+cotovias gentios melros
