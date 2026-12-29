@@ -1,4 +1,4 @@
-# diceware-ptbr
+# qual é a senha?
 
 Gerador de frases-senha com palavras em português, no estilo da [lista longa da EFF](https://www.eff.org/dice).
 
@@ -30,6 +30,7 @@ Página estática, sem dependências e sem build.
 - Opções de maiúsculas, número e símbolo para sites que exigem. O número e o símbolo grudam no fim de uma palavra sorteada e entram na conta de bits.
 - Joga cinco dados por palavra (as caras são o código dela na lista) e converte números de dados físicos em palavras.
 - Visual da família do [tô lisa](https://tolisa.com.br/): mesa de madeira, fontes [VT323](fonts/VT323-OFL.txt) e [Zilla Slab](fonts/ZillaSlab-OFL.txt), e fitinhas de rotuladora. Cada jogada sorteia um de cinco copos. Os copos lado a lado estão em [`prototipo/copos.html`](prototipo/copos.html).
+- A imagem do link compartilhado é o `og.jpg`, um print de [`build/og.html`](build/og.html) em 1200x630.
 - O CI roda o Lighthouse em cada PR e falha se o desempenho ficar em 90 ou menos.
 - Explica o método e responde as dúvidas comuns, com as fontes (inspirado no [diceware.dmuth.org](https://diceware.dmuth.org/)).
 - Sem analytics nem cookies. A CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.
