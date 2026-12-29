@@ -12,7 +12,7 @@
 +turquia +uruguai +venezuela
 
 # lugares do Brasil
-+olinda +manaus +curitiba +ipanema +amazonas +roraima +tocantins +copacabana
++caruaru +olinda +manaus +curitiba +ipanema +amazonas +roraima +tocantins +copacabana
 
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica

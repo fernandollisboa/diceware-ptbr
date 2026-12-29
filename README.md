@@ -58,7 +58,7 @@ cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -s
 
 `diceware-ptbr.txt` tem uma palavra por linha, no formato `11111<TAB>abacate`.
 
-- 4 a 9 letras (pernambuco, com 10, é a exceção), só `a-z` (sem acento, cedilha ou hífen), para digitar em qualquer teclado.
+- 4 a 9 letras (copacabana e pernambuco, com 10, são as exceções), só `a-z` (sem acento, cedilha ou hífen), para digitar em qualquer teclado.
 - Palavras comuns: ordem de frequência das legendas do OpenSubtitles 2018 ([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)).
 - Palavras reais: conferidas no dicionário do corretor do LibreOffice ([pythonprobr/palavras](https://github.com/pythonprobr/palavras)).
 - Sem plurais quando o singular está na lista, e só uma forma de cada par de gênero (gato/gata).
