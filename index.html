@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23a82420'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='22' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 <main>
@@ -62,61 +62,44 @@
       <button type="button" id="mais" aria-label="Uma palavra a mais">+</button>
     </div>
     <p id="forca"></p>
-    <fieldset>
-      <legend>entre as palavras</legend>
-      <div class="seg">
-        <label><input type="radio" name="sep" value="-" checked><span>hífen</span></label>
-        <label><input type="radio" name="sep" value="."><span>ponto</span></label>
-        <label><input type="radio" name="sep" value=","><span>vírgula</span></label>
-        <label><input type="radio" name="sep" value="_"><span>sublinhado</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>se o site for chato e exigir</legend>
-      <div class="seg tres">
-        <label><input type="checkbox" id="caps"><span>Maiúscula</span></label>
-        <label><input type="checkbox" id="digit"><span>número</span></label>
-        <label><input type="checkbox" id="symbol"><span>símbolo</span></label>
-      </div>
-    </fieldset>
+    <details class="mais">
+      <summary>mais opções <span id="ligadas"></span></summary>
+      <fieldset>
+        <legend>entre as palavras</legend>
+        <div class="seg">
+          <label><input type="radio" name="sep" value="-" checked><span>hífen</span></label>
+          <label><input type="radio" name="sep" value="."><span>ponto</span></label>
+          <label><input type="radio" name="sep" value=","><span>vírgula</span></label>
+          <label><input type="radio" name="sep" value="_"><span>sublinhado</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>se o site for chato e exigir</legend>
+        <div class="seg tres">
+          <label><input type="checkbox" id="caps"><span>Maiúscula</span></label>
+          <label><input type="checkbox" id="digit"><span>número</span></label>
+          <label><input type="checkbox" id="symbol"><span>símbolo</span></label>
+        </div>
+      </fieldset>
+    </details>
   </section>
 
-  <section class="casa" aria-labelledby="casa-t">
-    <h2 id="casa-t">tem dado em casa?</h2>
+  <details class="casa">
+    <summary><h2>tem dado em casa?</h2></summary>
     <p>Jogue cinco dados para cada palavra e digite os números aqui.</p>
     <label for="rolls" class="sr">Números dos dados, cinco por palavra</label>
     <input id="rolls" type="text" inputmode="numeric" placeholder="11111 34521 66666" autocomplete="off" spellcheck="false">
     <div id="achadas" aria-live="polite"></div>
     <p><a href="diceware-ptbr.txt" download>Baixar a lista (.txt)</a></p>
-  </section>
+  </details>
 
   <div class="texto">
-  <section class="prose" aria-labelledby="about-title">
-    <h2 id="about-title">Sobre o Diceware</h2>
-    <p>Senha fraca ainda é uma das maiores brechas de segurança. O problema é falta de aleatoriedade (entropia): a gente é péssimo inventando sequências aleatórias, mas é ótimo lembrando frases.</p>
-    <p>O Diceware junta as duas coisas. O método foi publicado por Arnold Reinhold em 1995: você joga cinco dados, e o número formado (por exemplo, <code>34521</code>) aponta uma palavra numa lista de 7776 (6<sup>5</sup>). Repete para cada palavra. A lista é pública. A segurança vem só do sorteio: cada palavra vale log<sub>2</sub> 7776 ≈ 12,9 bits, e seis palavras dão 7776<sup>6</sup> ≈ 2,2 × 10<sup>23</sup> combinações.</p>
-    <p>Este site faz o mesmo com uma lista em português, inteiro no seu navegador. Para entender a ideia em um minuto, veja a tirinha <a href="https://xkcd.com/936/">Password Strength</a> do xkcd. Para o método completo, leia a <a href="https://theworld.com/~reinhold/diceware.html">proposta original</a>.</p>
-  </section>
-
   <section class="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Perguntas frequentes</h2>
 
     <details>
-      <summary>Quantas palavras eu uso?</summary>
-      <p>Seis, para a maioria dos usos. É o que recomendam o próprio <a href="https://theworld.com/~reinhold/dicewarefaq.html">Reinhold</a> e a <a href="https://www.eff.org/dice">EFF</a>. Seis palavras dão 77,5 bits.</p>
-      <p>Para coisas de alto valor, como a senha mestra do gerenciador de senhas ou a criptografia do disco, Reinhold sugere de sete a nove palavras. Cada palavra a mais soma 12,9 bits.</p>
-    </details>
-
-    <details>
-      <summary>Devo colocar número, símbolo ou maiúscula?</summary>
-      <p>Só se o site exigir. A norma de autenticação do NIST (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B</a>, seção 3.1.1.2) diz que os sites não devem exigir mistura de tipos de caractere e que devem aceitar senhas de pelo menos 64 caracteres.</p>
-      <p>Comprimento vale mais que símbolo: numa frase de seis palavras, um número soma ~6 bits e um símbolo ~5,6, enquanto uma palavra a mais soma 12,9. Quando as opções estão ligadas, o número e o símbolo grudam no fim de uma palavra sorteada, e a conta de bits já inclui esse sorteio.</p>
-    </details>
-
-    <details>
-      <summary>O sorteio é seguro?</summary>
-      <p>Ele usa <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"><code>crypto.getRandomValues</code></a>, o gerador criptográfico do navegador, com amostragem por rejeição para que todas as 7776 palavras tenham a mesma chance. Isso parte do princípio de que seu computador e seu navegador não estão comprometidos.</p>
-      <p>O Reinhold recomenda dados de verdade em vez de programas. Já o <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">guia do The Intercept</a> lembra que gerar no computador quase sempre basta. Se quiser seguir o método à risca, use a seção “Tem dado em casa?”.</p>
+      <summary>Como funciona?</summary>
+      <p>Você joga cinco dados, e o número formado (por exemplo, <code>34521</code>) aponta uma palavra numa lista de 7776 (6<sup>5</sup>). Repete para cada palavra. É o Diceware, método que <a href="https://theworld.com/~reinhold/diceware.html">Arnold Reinhold publicou em 1995</a>. A lista é pública: a segurança vem só do sorteio, e cada palavra soma 12,9 bits. A tirinha <a href="https://xkcd.com/936/">Password Strength</a> do xkcd explica em um minuto.</p>
     </details>
 
     <details>
@@ -126,43 +109,50 @@
     </details>
 
     <details>
+      <summary>Quantas palavras eu uso?</summary>
+      <p>Seis, para a maioria dos usos. É o que recomendam o próprio <a href="https://theworld.com/~reinhold/dicewarefaq.html">Reinhold</a> e a <a href="https://www.eff.org/dice">EFF</a>. Seis palavras dão 77,5 bits.</p>
+      <p>Para coisas de alto valor, como a senha mestra do gerenciador de senhas ou a criptografia do disco, Reinhold sugere de sete a nove palavras. Cada palavra a mais soma 12,9 bits.</p>
+    </details>
+
+    <details>
+      <summary>O sorteio é seguro?</summary>
+      <p>Ele usa <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"><code>crypto.getRandomValues</code></a>, o gerador criptográfico do navegador, com amostragem por rejeição para que todas as 7776 palavras tenham a mesma chance. Isso parte do princípio de que seu computador e seu navegador não estão comprometidos.</p>
+      <p>O Reinhold recomenda dados de verdade em vez de programas. Já o <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">guia do The Intercept</a> lembra que gerar no computador quase sempre basta. Se quiser seguir o método à risca, use a seção “Tem dado em casa?”.</p>
+    </details>
+
+    <details>
+      <summary>Devo colocar número, símbolo ou maiúscula?</summary>
+      <p>Só se o site exigir. Comprimento vale mais: numa frase de seis palavras, um número soma ~6 bits e um símbolo ~5,6, enquanto uma palavra a mais soma 12,9. O próprio NIST (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B</a>, seção 3.1.1.2) diz que os sites não devem exigir mistura de tipos de caractere.</p>
+    </details>
+
+    <details>
       <summary>De onde vêm as palavras?</summary>
-      <p>A lista original do Reinhold e a lista longa da EFF são em inglês. Esta foi montada para o português: são as 7776 palavras mais frequentes nas legendas do OpenSubtitles (<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>) que também existem no dicionário do LibreOffice (<a href="https://github.com/pythonprobr/palavras">pythonprobr/palavras</a>).</p>
-      <p>Ficaram só palavras de 4 a 9 letras, sem acento nem cedilha, para digitar em qualquer teclado. Plurais e pares de gênero repetidos saíram. Palavrões e termos ofensivos também saíram, seguindo a mesma ideia da <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">lista da EFF</a>, que tirou palavras ofensivas, sensíveis ou carregadas. O script que gera a lista está no repositório.</p>
+      <p>São as 7776 palavras mais frequentes nas legendas do OpenSubtitles (<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>) que também existem no dicionário do LibreOffice (<a href="https://github.com/pythonprobr/palavras">pythonprobr/palavras</a>). Têm de 4 a 9 letras, sem acento nem cedilha, para digitar em qualquer teclado. Palavrões e termos ofensivos ficaram de fora.</p>
     </details>
 
     <details>
       <summary>Isso me protege de phishing ou vazamento?</summary>
-      <p>Não. Uma senha forte não adianta se você digitar ela num site falso ou repetir a mesma senha num serviço que vazar. Use uma senha diferente por site (um gerenciador de senhas resolve isso), ative a verificação em duas etapas e, onde existir, prefira passkeys.</p>
+      <p>Não. Uma senha forte não adianta se você digitar ela num site falso ou repetir a mesma num serviço que vazar. Use uma senha diferente por site, com um gerenciador, e ative a verificação em duas etapas.</p>
+      <p>Onde existir, prefira <a href="https://fidoalliance.org/passkeys/">passkeys</a>, que resistem a phishing. A frase-senha continua útil onde não tem passkey: a senha mestra do gerenciador, a criptografia do disco, o Wi-Fi e as chaves SSH e GPG.</p>
     </details>
 
     <details>
-      <summary>E as passkeys?</summary>
-      <p><a href="https://fidoalliance.org/passkeys/">Passkeys</a> (padrão FIDO) substituem a senha e resistem a phishing. Use onde o site oferecer. A frase-senha continua útil onde não tem passkey: a senha mestra do gerenciador, a criptografia do disco, o Wi-Fi e as chaves SSH e GPG.</p>
+      <summary>Fontes</summary>
+      <ul>
+        <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/diceware.html">The Diceware Passphrase Home Page</a> (1995, atualizada)</li>
+        <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/dicewarefaq.html">The Diceware FAQ</a></li>
+        <li>EFF, <a href="https://www.eff.org/dice">Dice-Generated Passphrases</a></li>
+        <li>EFF (Joseph Bonneau), <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">New Wordlists for Random Passphrases</a> (2016)</li>
+        <li>NIST, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B-4: Authentication and Authenticator Management</a> (2025), seção 3.1.1</li>
+        <li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">Crypto.getRandomValues()</a></li>
+        <li>xkcd 936, <a href="https://xkcd.com/936/">Password Strength</a></li>
+        <li>Micah Lee, The Intercept, <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">Passphrases That You Can Memorize — But That Even the NSA Can’t Guess</a> (2015)</li>
+        <li>FIDO Alliance, <a href="https://fidoalliance.org/passkeys/">Passkeys</a></li>
+        <li>Hermit Dave, <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (frequência das palavras, CC BY-SA 4.0)</li>
+        <li>pythonprobr, <a href="https://github.com/pythonprobr/palavras">palavras</a> (dicionário do LibreOffice)</li>
+        <li>Douglas Muth, <a href="https://diceware.dmuth.org/">Diceware Password Generator</a> (inspiração)</li>
+      </ul>
     </details>
-
-    <details>
-      <summary>Existem outros geradores assim?</summary>
-      <p>Este site se inspira no <a href="https://diceware.dmuth.org/">diceware.dmuth.org</a>, de Douglas Muth, que gera em inglês. A <a href="https://www.eff.org/dice">EFF</a> explica como usar dados de verdade com a lista dela.</p>
-    </details>
-  </section>
-
-  <section class="prose sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">Fontes</h2>
-    <ul>
-      <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/diceware.html">The Diceware Passphrase Home Page</a> (1995, atualizada)</li>
-      <li>Arnold Reinhold, <a href="https://theworld.com/~reinhold/dicewarefaq.html">The Diceware FAQ</a></li>
-      <li>EFF, <a href="https://www.eff.org/dice">Dice-Generated Passphrases</a></li>
-      <li>EFF (Joseph Bonneau), <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">New Wordlists for Random Passphrases</a> (2016)</li>
-      <li>NIST, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B-4: Authentication and Authenticator Management</a> (2025), seção 3.1.1</li>
-      <li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">Crypto.getRandomValues()</a></li>
-      <li>xkcd 936, <a href="https://xkcd.com/936/">Password Strength</a></li>
-      <li>Micah Lee, The Intercept, <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">Passphrases That You Can Memorize — But That Even the NSA Can’t Guess</a> (2015)</li>
-      <li>FIDO Alliance, <a href="https://fidoalliance.org/passkeys/">Passkeys</a></li>
-      <li>Hermit Dave, <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (frequência das palavras, CC BY-SA 4.0)</li>
-      <li>pythonprobr, <a href="https://github.com/pythonprobr/palavras">palavras</a> (dicionário do LibreOffice)</li>
-      <li>Douglas Muth, <a href="https://diceware.dmuth.org/">Diceware Password Generator</a> (inspiração)</li>
-    </ul>
   </section>
 
   <footer>
