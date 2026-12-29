@@ -11,6 +11,9 @@
 +honduras +hungria +irlanda +jamaica +marrocos +nepal +noruega +palestina +paraguai +portugal +senegal
 +turquia +uruguai +venezuela
 
+# lugares do Brasil
++olinda +manaus +curitiba +ipanema +amazonas +roraima +tocantins +copacabana
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -89,7 +92,7 @@ hermione hesse hortense humberto iago iara indochina iolco iole ione irene
 isabel isabela isidoro israel jacobo jango janita janja jano java jeju jeremias joana joaquim john
 jorge juan juana juanita juarez judeia judite juliana julieta juma juvenal kemp laertes lahore lana landau
 landru laredo lari lauro leandro lear leila leone leto lili lino lisboa lissa lorca lovelace lucas luciana
-luisiana luna lupo lutero luzia lyme macau madonna madras magda maiorca malala maldivas mali malta malu manaus
+luisiana luna lupo lutero luzia lyme macau madonna madras magda maiorca malala maldivas mali malta malu
 manoel manolo manu manuel marcela marcelino marconi mari maria mariana mariela marisa marques marselha marta
 marte martel martim martinho martinica masato mateus matilda mauro maxim maxwell medina melania melba melchior
 melo mena merlim miami miguel milena milo milu mimi minerva moana modena moreira muniz murnau nadal nair nando
@@ -101,7 +104,7 @@ reno riana ricardo riga rioja rita roberto rodes rodolfo rodrigo roma romeu rosa
 sabina sacha sade sales salter sampaio sancho sansa santana santiago santoro sarah saran sava saxe selene
 seminole serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
 sodoma sofia solano soriano sosa soto sousa souza stevens sucre sumatra suna suri susano talma tani tate tatsu
-tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin tocantins
+tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin
 toledo tonho tonia toninho torino toru tova trajano twitter valentim valentino valhala
 valverde vanessa vatel vaticano veneza vera vernon vicente vico victor vidal viena vini viriato
 vitor voltaire vulcano weber xanten zaire zama zanzibar zezinho zito zola
@@ -128,3 +131,6 @@ vero viragem vulcana western xixi yuppie zolpidem zulu
 # segunda leva de raras
 abati abeto azimute alcaide armeiro atrial baronete chalupa chilrear cimitarra corcova corveta fagote freixo
 funcho giga glicol imame intifada iodeto meirinho mescal metacarpo palanquim pargo peco
+
+# quimica demais
+glutamato acetato acetileno brometo etileno cloreto fluoreto ocitocina oxitocina
