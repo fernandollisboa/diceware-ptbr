@@ -20,7 +20,7 @@
 
 # mais Brasil
 +gambiarra +cafezinho +xaxado +chamego +dengo +xodozinho +pirarucu +sucuri +jararaca +tucano +jabuti +quati
-+cutia +piaba +curupira +caipora +vagalume +muricoca +pernilongo +marimbondo +goiabada +canjica +jabuticaba
++cutia +piaba +curupira +caipora +vagalume +mutuca +pernilongo +marimbondo +goiabada +canjica +jabuticaba
 +quindim +beiju +curau +cajuzinho +mariola +picanha +costelinha +dobradinha +caruru +tucupi +cajueiro
 +coqueiral +buriti +juazeiro +carrapicho +cavaquinho +pagode +gafieira +lambada +bloquinho +cambalhota
 +piparote +sopapo +bugiganga +trambolho +molecagem +travessura +piripaque +faniquito +siricutico +fricote
@@ -169,3 +169,4 @@ cotovias gentios melros
 # medicina demais, ou parecida com time
 palmeira occipital adrenal dermatite difteria distrofia eczema enfisema glicemia hemofilia nitroso oximetria
 peridural propano sarcoma sinusal cranial maximal
+muricoca
