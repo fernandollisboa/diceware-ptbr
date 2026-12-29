@@ -1,3 +1,4 @@
 .lighthouseci/
 lighthouse/
 node_modules/
+__pycache__/
