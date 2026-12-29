@@ -88,19 +88,27 @@
     };
   }
 
-  // o copo entra, chacoalha, vira e sai; os dados desenhados dentro dele somem quando os de verdade caem
-  function mexeCopo() {
-    const copo = $('copo'), mesa = $('mesa'), t = (x, y, g) => `translate(${x}px, ${y}px) rotate(${g}deg)`;
-    copo.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    // um copo diferente do anterior a cada jogada (enfeite: não entra na senha)
-    const antes = copo.querySelector('.vez'), outros = [...copo.children].filter((c) => c !== antes);
+  // um copo diferente do anterior a cada jogada (enfeite: não entra na senha)
+  function trocaCopo() {
+    const antes = $('copo').querySelector('.vez'), outros = [...$('copo').children].filter((c) => c !== antes);
     const vez = outros[Math.floor(solto(0, outros.length))];
     if (antes) antes.classList.remove('vez');
     vez.classList.add('vez');
+    return vez;
+  }
+
+  // o copo entra, chacoalha, vira e sai; os dados desenhados dentro dele somem quando os de verdade caem
+  function mexeCopo() {
+    const copo = $('copo'), mesa = $('mesa'), t = (x, y, g) => `translate(${x}px, ${y}px) rotate(${g}deg)`;
+    // na primeira jogada é o copo que estava esperando que joga, saindo de onde ele está
+    const esperava = copo.classList.contains('esperando');
+    const comeco = esperava ? { transform: getComputedStyle(copo).transform, opacity: 1 } : { transform: t(0, 40, 0), opacity: 0 };
+    copo.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    const vez = esperava ? copo.querySelector('.vez') : trocaCopo();
     copo.style.left = mesa.offsetLeft + mesa.offsetWidth / 2 + 'px';
     copo.style.top = mesa.offsetTop + mesa.offsetHeight / 2 + 'px';
     copo.animate([
-      { transform: t(0, 40, 0), opacity: 0 }, { transform: t(16, -8, 14), opacity: 1, offset: .1 },
+      comeco, { transform: t(16, -8, 14), opacity: 1, offset: .1 },
       { transform: t(-16, 6, -14), offset: .19 }, { transform: t(16, -8, 14), offset: .28 },
       { transform: t(-14, 4, -12), offset: .37 }, { transform: t(6, -6, 10), offset: .43, easing: 'ease-in' },
       { transform: t(4, 0, -105), opacity: 1, offset: .53 }, { transform: t(10, -4, -112), opacity: 1, offset: .75, easing: 'ease-in' },
@@ -158,12 +166,33 @@
     $('mesa').replaceChildren(...st.picks.map((_, i) => linha(i)));
     escreve();
     anima([...$('mesa').children]);
+    if (!$('convite').hidden) recebe();
+  }
+
+  // antes da primeira jogada não tem senha nenhuma: só o copo, esperando o toque
+  function convida() {
+    trocaCopo();
+    $('copo').classList.add('esperando');
+    $('convite').hidden = false;
+  }
+  function recebe() {
+    const focado = document.activeElement === $('convite');
+    $('copo').classList.remove('esperando');
+    $('convite').hidden = true;
+    $('jogar').textContent = 'joga de novo';
+    $('copiar').disabled = false;
+    if (focado) $('jogar').focus({ preventScroll: true }); // o convite sumiu: quem usa teclado segue daqui
   }
 
   function muda(n) {
     n = Math.max(MIN, Math.min(MAX, n));
     if (n === st.n) return;
     st.n = n;
+    if (!st.picks.length) { // ainda não jogou: só muda quantas palavras vão sair
+      $('mesa').parentNode.style.setProperty('--n', n);
+      escreve();
+      return;
+    }
     while (st.picks.length > n) { st.picks.pop(); $('mesa').lastChild.remove(); }
     const novas = [];
     while (st.picks.length < n) {
@@ -205,7 +234,7 @@
       bits < 77 ? ['boa', 'quase tudo', '#15703a'] :
       ['nem a NASA', 'serve de senha mestra', '#15703a'];
     $('forca').replaceChildren(el('b', '', frase), `${fmt.format(bits)} bits · ${uso}`);
-    $('fichas').replaceChildren(...st.picks.map(() => {
+    $('fichas').replaceChildren(...Array.from({ length: st.n }, () => {
       const f = el('span', 'ficha');
       f.style.setProperty('--f', cor);
       return f;
@@ -270,14 +299,16 @@
       return;
     }
     porCodigo = new Map(lista.map((w) => [w.code, w.word]));
-    $('jogar').disabled = $('copiar').disabled = false;
+    $('jogar').disabled = false;
     $('jogar').addEventListener('click', jogar);
+    $('convite').addEventListener('click', jogar);
     $('copiar').addEventListener('click', copiar);
     $('menos').addEventListener('click', () => muda(st.n - 1));
     $('mais').addEventListener('click', () => muda(st.n + 1));
     document.querySelectorAll('.ajustes input').forEach((e) => e.addEventListener('change', escreve));
     $('rolls').addEventListener('input', mascara);
-    jogar();
+    escreve();
+    convida();
   }
   abre();
 

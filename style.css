@@ -33,12 +33,43 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 
 /* mesa: uma linha por palavra, cinco dados e a fitinha */
 .mesa { --d: 27px; --linha: 46px; margin-top: 20px; position: relative; }
-/* só aparece enquanto joga */
-.copo { position: absolute; z-index: 5; width: 104px; height: 118px; margin: -59px 0 0 -52px; opacity: 0; pointer-events: none; }
+/* aparece esperando o primeiro toque e enquanto joga */
+.copo { position: absolute; z-index: 5; left: 50%; top: calc(var(--n, 6) * var(--linha) / 2); width: 104px; height: 118px; margin: -59px 0 0 -52px; opacity: 0; pointer-events: none; }
 .copo svg { display: none; width: 100%; height: 100%; overflow: visible; }
 .copo svg.vez { display: block; }
-/* guarda o lugar das seis linhas até a lista chegar, pra página não pular */
-#mesa:empty { height: calc(6 * var(--linha)); }
+.copo.esperando { opacity: 1; animation: sacode 2.4s ease-in-out infinite; }
+.esperando .dentro { animation: pulam 2.4s infinite; }
+/* quieto na maior parte do tempo; de vez em quando dá uma sacudida e os dados pulam lá dentro */
+@keyframes sacode {
+  0%, 55%, 100% { transform: none; }
+  60% { transform: translate(-5px, -5px) rotate(-9deg); }
+  66% { transform: translate(5px, -7px) rotate(9deg); }
+  72% { transform: translate(-5px, -5px) rotate(-8deg); }
+  78% { transform: translate(5px, -6px) rotate(8deg); }
+  84% { transform: translate(-3px, -3px) rotate(-5deg); }
+  91% { transform: translate(2px, 0) rotate(2deg); }
+}
+@keyframes pulam {
+  0%, 57%, 95%, 100% { transform: none; }
+  63% { transform: translate(2px, -7px); }
+  70% { transform: translate(-2px, -2px); }
+  77% { transform: translate(2px, -8px); }
+  85% { transform: translate(-1px, -2px); }
+}
+/* o botão cobre o copo inteiro; a fitinha fica embaixo */
+#convite {
+  position: absolute; z-index: 6; left: 50%; top: calc(var(--n, 6) * var(--linha) / 2 - 72px);
+  width: 176px; height: 184px; margin-left: -88px; padding: 0; display: grid; place-items: end center;
+  background: none; border: 0; box-shadow: none;
+}
+#convite[hidden] { display: none; }
+#convite::before {
+  content: ''; position: absolute; left: 50%; top: 125px; width: 80px; height: 12px; margin-left: -40px;
+  border-radius: 50%; background: var(--sombra);
+}
+#convite .fita { --cor: #a82420; rotate: -2deg; }
+/* guarda o lugar das linhas até a primeira jogada, pra página não pular */
+#mesa:empty { height: calc(var(--n, 6) * var(--linha)); }
 .linha { display: flex; align-items: center; gap: 12px; height: var(--linha); }
 .dados { display: flex; gap: 4px; flex: none; }
 .vaga { position: relative; width: var(--d); height: var(--d); translate: var(--x) var(--y); }
