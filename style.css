@@ -33,7 +33,8 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 .mesa { --d: 27px; --linha: 46px; margin-top: 20px; position: relative; }
 /* só aparece enquanto joga */
 .copo { position: absolute; z-index: 5; width: 104px; height: 118px; margin: -59px 0 0 -52px; opacity: 0; pointer-events: none; }
-.copo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.copo svg { display: none; width: 100%; height: 100%; overflow: visible; }
+.copo svg.vez { display: block; }
 /* guarda o lugar das seis linhas até a lista chegar, pra página não pular */
 #mesa:empty { height: calc(6 * var(--linha)); }
 .linha { display: flex; align-items: center; gap: 12px; height: var(--linha); }

@@ -92,6 +92,11 @@
   function mexeCopo() {
     const copo = $('copo'), mesa = $('mesa'), t = (x, y, g) => `translate(${x}px, ${y}px) rotate(${g}deg)`;
     copo.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    // um copo diferente do anterior a cada jogada (enfeite: não entra na senha)
+    const antes = copo.querySelector('.vez'), outros = [...copo.children].filter((c) => c !== antes);
+    const vez = outros[Math.floor(solto(0, outros.length))];
+    if (antes) antes.classList.remove('vez');
+    vez.classList.add('vez');
     copo.style.left = mesa.offsetLeft + mesa.offsetWidth / 2 + 'px';
     copo.style.top = mesa.offsetTop + mesa.offsetHeight / 2 + 'px';
     copo.animate([
@@ -101,7 +106,7 @@
       { transform: t(4, 0, -105), opacity: 1, offset: .53 }, { transform: t(10, -4, -112), opacity: 1, offset: .75, easing: 'ease-in' },
       { transform: t(90, -20, -80), opacity: 0 },
     ], { duration: 1000 });
-    copo.querySelector('.dentro').animate([{ opacity: 1 }, { opacity: 1, offset: .49 }, { opacity: 0, offset: .53 }, { opacity: 0 }], { duration: 1000 });
+    vez.querySelector('.dentro').animate([{ opacity: 1 }, { opacity: 1, offset: .49 }, { opacity: 0, offset: .53 }, { opacity: 0 }], { duration: 1000 });
   }
 
   // anima linhas que já estão na mesa; as caras certas já estão nelas, então o fim é sempre o sorteado
