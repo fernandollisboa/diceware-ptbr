@@ -28,7 +28,9 @@ Página estática, sem dependências e sem build.
 - Sorteio com `crypto.getRandomValues` e amostragem por rejeição (sem viés entre as palavras).
 - De 3 a 12 palavras, separadas por hífen, ponto, vírgula ou sublinhado.
 - Opções de maiúsculas, número e símbolo para sites que exigem. O número e o símbolo grudam no fim de uma palavra sorteada e entram na conta de bits.
-- Mostra os números dos dados de cada palavra e converte números de dados físicos em palavras.
+- Joga cinco dados por palavra (as caras são o código dela na lista) e converte números de dados físicos em palavras.
+- Visual da família do [tô lisa](https://tolisa.com.br/): mesa de madeira, fonte [VT323](fonts/VT323-OFL.txt) e fitinhas de rotuladora. Outros desenhos de copo em [`prototipo/copos.html`](prototipo/copos.html).
+- O CI roda o Lighthouse em cada PR e falha se o desempenho ficar em 90 ou menos.
 - Explica o método e responde as dúvidas comuns, com as fontes (inspirado no [diceware.dmuth.org](https://diceware.dmuth.org/)).
 - Sem analytics nem cookies. A CSP da página (`connect-src 'self'`) impede que qualquer coisa seja enviada para fora.
 

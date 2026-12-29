@@ -1,55 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Diceware PT-BR</title>
 <meta name="description" content="Gerador de frases-senha com palavras em português. Tudo roda no seu navegador, nada é enviado.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%230f766e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='22' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<meta name="theme-color" content="#6b4a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23a82420'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='22' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
-<main class="wrap">
-  <header class="intro">
-    <p class="eyebrow">diceware-ptbr</p>
-    <h1>Frases-senha em português</h1>
+<main>
+  <header>
+    <h1>qual é a senha?</h1>
+    <p>cinco dados, uma palavra</p>
   </header>
 
-  <section class="card result" aria-label="Sua frase-senha">
-    <div id="phrase" class="phrase" aria-live="polite" aria-atomic="true">
-      <span class="loading">carregando lista…</span>
-    </div>
-    <div class="actions">
-      <button id="gen" class="btn primary" type="button" disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Gerar outra
-      </button>
-      <button id="copy" class="btn" type="button" disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span id="copy-label">Copiar</span>
-      </button>
-    </div>
-    <div class="strength">
-      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
-      <p id="bits" class="bits"></p>
+  <section class="mesa" aria-label="Sua frase-senha">
+    <div id="mesa" aria-hidden="true"></div>
+    <div id="copo" class="copo" aria-hidden="true"><svg viewBox="0 0 110 124" fill="none"><ellipse cx="50" cy="24" rx="39" ry="8" fill="#b9b5a6" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g class="dentro"><g transform="translate(30 20) rotate(-14)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#f6efdc" stroke="#222" stroke-width="2.5"/><circle cx="-5.5" cy="-5.5" r="2.2" fill="#222"/><circle cx="5.5" cy="5.5" r="2.2" fill="#222"/><circle cx="-5.5" cy="5.5" r="2.2" fill="#222"/><circle cx="5.5" cy="-5.5" r="2.2" fill="#222"/></g><g transform="translate(51 14) rotate(18)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#f6efdc" stroke="#222" stroke-width="2.5"/><circle cx="0.0" cy="0.0" r="2.2" fill="#b3221f"/></g><g transform="translate(71 21) rotate(-6)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#f6efdc" stroke="#222" stroke-width="2.5"/><circle cx="-5.5" cy="-5.5" r="2.2" fill="#222"/><circle cx="5.5" cy="5.5" r="2.2" fill="#222"/><circle cx="0.0" cy="0.0" r="2.2" fill="#222"/></g></g><path d="M86 48C112 42 112 88 84 88" stroke="#222" stroke-width="13"/><path d="M86 48C112 42 112 88 84 88" stroke="#f7f4ea" stroke-width="7"/><path d="M12 26 15 106Q50 118 85 106L88 26Q50 38 12 26Z" fill="#f7f4ea" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M71 34 86 30 84 104 70 109Z" fill="#dad6c6"/><path d="M12 26 15 106Q50 118 85 106L88 26" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 22Q50 36 90 22V30Q50 44 10 30Z" fill="#1d4f8c" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 100l7 1 3 6-8-1ZM62 58l6-2 2 5-5 3ZM22 50l4 1-1 5-3-1Z" fill="#26231f"/></svg></div>
+    <p id="lida" aria-live="polite"></p>
+    <p id="erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button id="jogar" class="forte" type="button" disabled>joga de novo</button>
+      <button id="copiar" type="button" disabled>copiar</button>
     </div>
   </section>
 
-  <section class="card controls" aria-label="Opções">
-    <div class="field">
-      <span class="label" id="count-label">Palavras</span>
-      <div class="stepper" role="group" aria-labelledby="count-label">
-        <button type="button" id="minus" aria-label="Uma palavra a menos">−</button>
-        <output id="count" aria-live="polite">6</output>
-        <button type="button" id="plus" aria-label="Uma palavra a mais">+</button>
-      </div>
+  <section class="ajustes" aria-label="Opções">
+    <div class="aposta" role="group" aria-label="Número de palavras">
+      <button type="button" id="menos" aria-label="Uma palavra a menos">−</button>
+      <div><div id="fichas" aria-hidden="true"></div><output id="conta" aria-live="polite">6 palavras</output></div>
+      <button type="button" id="mais" aria-label="Uma palavra a mais">+</button>
     </div>
-    <fieldset class="field">
-      <legend class="label">Separador</legend>
+    <p id="forca"></p>
+    <fieldset>
+      <legend>entre as palavras</legend>
       <div class="seg">
         <label><input type="radio" name="sep" value="-" checked><span>hífen</span></label>
         <label><input type="radio" name="sep" value="."><span>ponto</span></label>
@@ -57,24 +47,26 @@
         <label><input type="radio" name="sep" value="_"><span>sublinhado</span></label>
       </div>
     </fieldset>
-    <div class="field checks">
-      <label class="check"><input type="checkbox" id="caps"><span>Iniciais maiúsculas</span></label>
-      <label class="check"><input type="checkbox" id="digit"><span>Incluir um número</span></label>
-      <label class="check"><input type="checkbox" id="symbol"><span>Incluir um símbolo</span></label>
-      <label class="check"><input type="checkbox" id="codes" checked><span>Mostrar dados</span></label>
-    </div>
-    <p class="hint">Maiúscula, número e símbolo existem só para sites que exigem. A força vem das palavras.</p>
+    <fieldset>
+      <legend>se o site for chato e exigir</legend>
+      <div class="seg tres">
+        <label><input type="checkbox" id="caps"><span>Maiúscula</span></label>
+        <label><input type="checkbox" id="digit"><span>número</span></label>
+        <label><input type="checkbox" id="symbol"><span>símbolo</span></label>
+      </div>
+    </fieldset>
   </section>
 
-  <section class="card dice" aria-labelledby="dice-title">
-    <h2 id="dice-title">Com dados de verdade</h2>
-    <p>Quer sortear sem depender de computador? Jogue cinco dados (ou um dado cinco vezes) para cada palavra e procure o número na lista. Ou digite os números aqui:</p>
-    <label for="rolls" class="sr-only">Números dos dados, cinco por palavra</label>
-    <input id="rolls" type="text" inputmode="numeric" placeholder="ex.: 11111 34521 66666" autocomplete="off" spellcheck="false">
-    <p id="lookup" class="lookup" aria-live="polite"></p>
-    <p class="download"><a href="diceware-ptbr.txt" download>Baixar a lista (.txt)</a></p>
+  <section class="casa" aria-labelledby="casa-t">
+    <h2 id="casa-t">tem dado em casa?</h2>
+    <p>Jogue cinco dados para cada palavra e digite os números aqui.</p>
+    <label for="rolls" class="sr">Números dos dados, cinco por palavra</label>
+    <input id="rolls" type="text" inputmode="numeric" placeholder="11111 34521 66666" autocomplete="off" spellcheck="false">
+    <div id="achadas" aria-live="polite"></div>
+    <p><a href="diceware-ptbr.txt" download>Baixar a lista (.txt)</a></p>
   </section>
 
+  <div class="texto">
   <section class="prose" aria-labelledby="about-title">
     <h2 id="about-title">Sobre o Diceware</h2>
     <p>Senha fraca ainda é uma das maiores brechas de segurança. O problema é falta de aleatoriedade (entropia): a gente é péssimo inventando sequências aleatórias, mas é ótimo lembrando frases.</p>
@@ -100,7 +92,7 @@
     <details>
       <summary>O sorteio é seguro?</summary>
       <p>Ele usa <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"><code>crypto.getRandomValues</code></a>, o gerador criptográfico do navegador, com amostragem por rejeição para que todas as 7776 palavras tenham a mesma chance. Isso parte do princípio de que seu computador e seu navegador não estão comprometidos.</p>
-      <p>O Reinhold recomenda dados de verdade em vez de programas. Já o <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">guia do The Intercept</a> lembra que gerar no computador quase sempre basta. Se quiser seguir o método à risca, use a seção “Com dados de verdade”.</p>
+      <p>O Reinhold recomenda dados de verdade em vez de programas. Já o <a href="https://theintercept.com/2015/03/26/passphrases-can-memorize-attackers-cant-guess/">guia do The Intercept</a> lembra que gerar no computador quase sempre basta. Se quiser seguir o método à risca, use a seção “Tem dado em casa?”.</p>
     </details>
 
     <details>
@@ -149,11 +141,12 @@
     </ul>
   </section>
 
-  <footer class="foot">
+  <footer>
     <p class="carinho">feito com carinho pelo <a href="https://tolisa.com.br/">tô lisa</a> <img src="fichinha.webp?v=2" alt="" width="30" height="30">, na Bahia, sem pressa e sem dinheiro</p>
     <a href="https://github.com/fernandollisboa/diceware-ptbr">Código no GitHub</a>
     <span>Diceware é marca registrada de A. G. Reinhold · código MIT · lista CC BY-SA 4.0</span>
   </footer>
+  </div>
 </main>
 </body>
 </html>
