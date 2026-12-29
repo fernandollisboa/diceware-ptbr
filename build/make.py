@@ -11,7 +11,7 @@ Fontes:
                 (dicionario do corretor do LibreOffice; confirma que a palavra existe)
 
 Regras:
-  1. Somente a-z (sem acento, cedilha ou hifen), 4 a 9 letras.
+  1. Somente a-z (sem acento, cedilha ou hifen), 4 a 9 letras (ate 10 nas garantidas com +).
   2. A palavra precisa existir no dicionario.
   3. Remove palavras da denylist e seus plurais/variacoes de genero.
   4. Remove plurais quando o singular ja esta na lista (casas, nuvens, oficiais...).
@@ -97,7 +97,7 @@ def main(freq_path, dict_path, deny_path, review_path, out_path):
     print(f'candidatas {len(words)}, depois de deduplicar {len(kept)}', file=sys.stderr)
     if len(kept) < N:
         sys.exit('palavras insuficientes')
-    bad = [w for w in force if not re.fullmatch('[a-z]{4,}', w) or w in drop]
+    bad = [w for w in force if not re.fullmatch('[a-z]{4,10}', w) or w in drop or force.count(w) > 1]
     if bad:
         sys.exit(f'nao da para incluir: {bad}')
     kept = force + [w for w in kept if w not in force]

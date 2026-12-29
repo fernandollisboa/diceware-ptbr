@@ -40,6 +40,10 @@
 # mais festa, bicho e fruta
 +quadrilha +truco +rezadeira +pirilampo +vuvuzela +tangerina +jenipapo +carambola +pitomba
 
+# gente, bicho e carinho
++seresta +sambista +repentista +pipoqueiro +sorveteiro +calango +maritaca +feirante +farofeiro +pimentinha
++fuxico +aconchego +cocoruto +bagunceiro +aroeira
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -185,3 +189,4 @@ incutir diorama consorte insidioso iene rublo euro
 andaluz charco comarca dossel mirra sunita xiita
 alcide
 mexerica
+casino vector zinho esto molina rail stands round performer vitro tropicana judia pigmeu espanca abortar
