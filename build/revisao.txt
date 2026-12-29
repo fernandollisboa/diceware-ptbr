@@ -6,6 +6,11 @@
 # estados do Nordeste que se escrevem sem acento
 +alagoas +bahia +pernambuco +sergipe
 
+# paises que se escrevem sem acento
++alemanha +angola +bahamas +barbados +chile +china +cingapura +dinamarca +egito +espanha +filipinas +guatemala +holanda
++honduras +hungria +irlanda +jamaica +marrocos +nepal +noruega +palestina +paraguai +portugal +senegal
++turquia +uruguai +venezuela
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -66,39 +71,39 @@ sito tabi tenar tepe teratoma tetrarca tetraz tojo troponina tuco unos varfarina
 
 # nome proprio
 abel abelardo acapulco adel adelaide adele adil adonai afonso agostinho agripa agustina aires alabama alasca
-alastor albano alecto alemanha alena alexandre alexia alger alhambra alicante almada almeida alonso alvarado
-alves amadeu amaral amelia amorim anacleto anas andes andrade angelica angelino angelita angola ania antilhas
+alastor albano alecto alena alexandre alexia alger alhambra alicante almada almeida alonso alvarado
+alves amadeu amaral amelia amorim anacleto anas andes andrade angelica angelino angelita ania antilhas
 antonieta antonino aquiles argel argo ariadne asperger assis astarte aureliano azaria azazel baal babi baco
 balboa baltar baltimore balto bandari barcelona bari barolo basileia beatle benjamin beno berlim bernardo
 berta bibi bismarck boeing bolonha bond borges boston braga breslau bretanha bristol bruno bruxelas bueno
 caetano caim cairo cali calisto calvino camila campbell capella capitol capra capuleto cardoso caribe carlina
 carlos carlota carme carmelo carmo carmona cartagena casimiro cassandra castro catalina catarina caterina
-celestina celina celso cesare chaco cham charlote cheyne chile china choi christi cila cingapura clarissa
+celestina celina celso cesare chaco cham charlote cheyne choi christi cila clarissa
 cline conan coombs coreia cori corina cornualha corrina cosme creta cris cristiano croce cuenca cullen curie
 dafne delfina dembe diana didi dima dino diogo dogon domiciano donato dorcas drago dresden duda dumbo eduardo
-egeu egito einstein elias elina elvira emelia emiliano enel enoque erica eros espanha euclides europa evelina
+egeu einstein elias elina elvira emelia emiliano enel enoque erica eros euclides europa evelina
 fabiano fagundes faustino fedra feldman fermi fernandes fernando fido fifi filipe fini francisco frederica
 freon gabu gael gaeta gaia galeno gamboa ganges ganimedes garuda gauss gavroche genoa georgina gita golias
-gomes guatemala gugu guiana guilherme guto hamada hari hefner helena helene henrique henry heraldo hermes
-hermione hesse holanda honduras hortense humberto hungria iago iara indochina iolco iole ione irene irlanda
-isabel isabela isidoro israel jacobo jamaica jango janita janja jano java jeju jeremias joana joaquim john
+gomes gugu guiana guilherme guto hamada hari hefner helena helene henrique henry heraldo hermes
+hermione hesse hortense humberto iago iara indochina iolco iole ione irene
+isabel isabela isidoro israel jacobo jango janita janja jano java jeju jeremias joana joaquim john
 jorge juan juana juanita juarez judeia judite juliana julieta juma juvenal kemp laertes lahore lana landau
 landru laredo lari lauro leandro lear leila leone leto lili lino lisboa lissa lorca lovelace lucas luciana
 luisiana luna lupo lutero luzia lyme macau madonna madras magda maiorca malala maldivas mali malta malu manaus
 manoel manolo manu manuel marcela marcelino marconi mari maria mariana mariela marisa marques marselha marta
 marte martel martim martinho martinica masato mateus matilda mauro maxim maxwell medina melania melba melchior
 melo mena merlim miami miguel milena milo milu mimi minerva moana modena moreira muniz murnau nadal nair nando
-nani nantes napier nara navarro nepal nero nestor newton nicolau nilo nina nini noel nonato noruega nunes nuno
-olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palestina palomar papua paraguai paris parma
-patel paul paula paulino pepe peri petra pilatos plutarco pluto policarpo pomona portland portugal pretoria
+nani nantes napier nara navarro nero nestor newton nicolau nilo nina nini noel nonato nunes nuno
+olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palomar papua paris parma
+patel paul paula paulino pepe peri petra pilatos plutarco pluto policarpo pomona portland pretoria
 prius purim quesada quiroga rafael rafi raimundo raji rambo ramona rangel raquel raul ravana rebeca regina
 reno riana ricardo riga rioja rita roberto rodes rodolfo rodrigo roma romeu rosalina rosina ruanda rumi sabin
 sabina sacha sade sales salter sampaio sancho sansa santana santiago santoro sarah saran sava saxe selene
-seminole senegal serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
+seminole serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
 sodoma sofia solano soriano sosa soto sousa souza stevens sucre sumatra suna suri susano talma tani tate tatsu
 tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin tocantins
-toledo tonho tonia toninho torino toru tova trajano turquia twitter uruguai valentim valentino valhala
-valverde vanessa vatel vaticano veneza venezuela vera vernon vicente vico victor vidal viena vini viriato
+toledo tonho tonia toninho torino toru tova trajano twitter valentim valentino valhala
+valverde vanessa vatel vaticano veneza vera vernon vicente vico victor vidal viena vini viriato
 vitor voltaire vulcano weber xanten zaire zama zanzibar zezinho zito zola
 
 # outras
@@ -119,3 +124,7 @@ racismo registos rego riesling roberta rotunda rouge sabras sadismo sagital sala
 sauvignon sector sellers senil sidecar silvo sionismo sirigaita spin stress suede sutra tabor tailleur talar
 tape tara taro taxis techno tedesco timo titi tomahawk tomai toros trade trevor trial trude veras veredicto
 vero viragem vulcana western xixi yuppie zolpidem zulu
+
+# segunda leva de raras
+abati abeto azimute alcaide armeiro atrial baronete chalupa chilrear cimitarra corcova corveta fagote freixo
+funcho giga glicol imame intifada iodeto meirinho mescal metacarpo palanquim pargo peco
