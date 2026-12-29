@@ -134,4 +134,13 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
   .dado i { width: 7px; height: 7px; }
   .dado.um i.on { width: 11px; height: 11px; }
 }
+@media (max-width: 350px) {
+  .mesa { --d: 24px; }
+  .linha { gap: 9px; }
+  .dados { gap: 3px; }
+  .fita { font-size: 24px; letter-spacing: .5px; padding-inline: 8px; }
+  .ficha { margin-left: -28px; }
+  .tres { gap: 6px; }
+  .seg span { font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
