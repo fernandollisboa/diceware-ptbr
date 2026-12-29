@@ -6,13 +6,17 @@
 # estados do Nordeste que se escrevem sem acento
 +alagoas +bahia +pernambuco +sergipe
 
-# paises que se escrevem sem acento
-+alemanha +angola +bahamas +barbados +chile +china +cingapura +dinamarca +egito +espanha +filipinas +guatemala +holanda
-+honduras +hungria +irlanda +jamaica +marrocos +nepal +noruega +palestina +paraguai +portugal +senegal
-+turquia +uruguai +venezuela
+# estados, capitais e lugares do Brasil sem acento
++salvador +recife +natal +aracaju +teresina +fortaleza +caruaru +olinda +amazonas +roraima +tocantins +manaus +curitiba +palmas
++copacabana +ipanema
 
-# lugares do Brasil
-+caruaru +olinda +manaus +curitiba +ipanema +amazonas +roraima +tocantins +copacabana
+# America do Sul
++chile +guiana +paraguai +suriname +uruguai +venezuela +caracas +santiago
+
+# comida, bicho e cultura do Brasil
++rapadura +macaxeira +jerimum +mangaba +siriguela +graviola +pitanga +umbu +cocada +moqueca +buchada +coxinha
++feijoada +brigadeiro +caipirinha +caatinga +mandacaru +cordel +sanfona +zabumba +frevo +maracatu +berimbau
++forrozeiro +jangadeiro +vaquejada +sertanejo +arretado +oxente +capivara +cangaceiro
 
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
@@ -87,7 +91,7 @@ dafne delfina dembe diana didi dima dino diogo dogon domiciano donato dorcas dra
 egeu einstein elias elina elvira emelia emiliano enel enoque erica eros euclides europa evelina
 fabiano fagundes faustino fedra feldman fermi fernandes fernando fido fifi filipe fini francisco frederica
 freon gabu gael gaeta gaia galeno gamboa ganges ganimedes garuda gauss gavroche genoa georgina gita golias
-gomes gugu guiana guilherme guto hamada hari hefner helena helene henrique henry heraldo hermes
+gomes gugu guilherme guto hamada hari hefner helena helene henrique henry heraldo hermes
 hermione hesse hortense humberto iago iara indochina iolco iole ione irene
 isabel isabela isidoro israel jacobo jango janita janja jano java jeju jeremias joana joaquim john
 jorge juan juana juanita juarez judeia judite juliana julieta juma juvenal kemp laertes lahore lana landau
@@ -101,7 +105,7 @@ olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palomar papua paris
 patel paul paula paulino pepe peri petra pilatos plutarco pluto policarpo pomona portland pretoria
 prius purim quesada quiroga rafael rafi raimundo raji rambo ramona rangel raquel raul ravana rebeca regina
 reno riana ricardo riga rioja rita roberto rodes rodolfo rodrigo roma romeu rosalina rosina ruanda rumi sabin
-sabina sacha sade sales salter sampaio sancho sansa santana santiago santoro sarah saran sava saxe selene
+sabina sacha sade sales salter sampaio sancho sansa santana santoro sarah saran sava saxe selene
 seminole serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
 sodoma sofia solano soriano sosa soto sousa souza stevens sucre sumatra suna suri susano talma tani tate tatsu
 tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin
@@ -134,3 +138,8 @@ funcho giga glicol imame intifada iodeto meirinho mescal metacarpo palanquim par
 
 # quimica demais
 glutamato acetato acetileno brometo etileno cloreto fluoreto ocitocina oxitocina
+
+# paises distantes e terceira leva de raras
+alemanha angola bahamas barbados china cingapura dinamarca egito espanha filipinas guatemala holanda honduras
+hungria irlanda jamaica marrocos nepal noruega palestina portugal senegal turquia galgos peiote pretor
+regicida sebe sepse sufi talmude ulna urze vina visgo zimbro mescalina macular basilar
