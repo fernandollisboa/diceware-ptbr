@@ -186,6 +186,10 @@
     $('conta').textContent = st.n + ' palavras';
     $('menos').disabled = st.n <= MIN;
     $('mais').disabled = st.n >= MAX;
+    // com as opções fechadas, o título conta o que está ligado
+    const ligadas = [...document.querySelectorAll('.mais input:checked')].filter((e) => e.value !== '-')
+      .map((e) => e.nextElementSibling.textContent.toLowerCase());
+    $('ligadas').textContent = ligadas.length ? '· ' + ligadas.join(', ') : '';
     forca();
     descopia();
   }
