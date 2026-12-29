@@ -105,12 +105,30 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
 .seg input:focus-visible + span { outline: 3px dashed var(--claro); outline-offset: 3px; }
 
 
-summary { cursor: pointer; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* setinha própria, porque a do navegador não gira */
+summary::before {
+  content: ''; display: inline-block; width: .6em; height: .7em; margin-right: .5em;
+  background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: rotate .3s cubic-bezier(.3, 1.8, .5, 1);
+}
+details[open] > summary::before { rotate: 90deg; }
+/* abre e fecha deslizando; navegador sem ::details-content abre direto */
+@supports selector(::details-content) and (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0; opacity: 0; clip-path: inset(0 -12px -8px);
+    transition: height .28s ease-out, opacity .28s, content-visibility .28s allow-discrete;
+  }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
 .mais { margin-top: 16px; border-top: 2px dashed var(--fraco); }
 .mais summary { padding: 12px 0 0; min-height: 40px; }
 .mais fieldset { margin-top: 12px; }
 #ligadas { color: var(--ambar); }
 .casa summary h2 { display: inline; }
+.casa summary { transition: margin .28s ease-out; }
 .casa[open] summary { margin-bottom: 8px; }
 .casa p { margin: 8px 0; }
 #rolls { width: 100%; font: inherit; font-size: 26px; padding: 8px 12px; color: var(--tinta); background: var(--osso); border: 2px solid var(--tinta); border-radius: 6px; }
@@ -153,4 +171,4 @@ summary { cursor: pointer; }
   .tres { gap: 6px; }
   .seg span { font-size: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::details-content { animation: none !important; transition: none !important; } }
