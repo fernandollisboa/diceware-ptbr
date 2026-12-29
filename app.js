@@ -166,7 +166,7 @@
       novas.push(linha(st.picks.length - 1));
       $('mesa').append(novas.at(-1));
     }
-    if (st.digit.at >= n || st.symbol.at >= n) extras();
+    extras(); // o lugar do número e do símbolo tem que poder ser qualquer uma das n palavras, senão a conta de bits mente
     escreve();
     if (novas.length) anima(novas);
   }
