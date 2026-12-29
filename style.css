@@ -1,5 +1,7 @@
 /* madeira, fonte e botões de sombra dura vêm do tô lisa; dados e fitinhas são só daqui */
 @font-face { font-family: VT323; src: url(fonts/vt323.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Zilla Slab'; font-weight: 400; src: url(fonts/zilla-slab-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Zilla Slab'; font-weight: 600; src: url(fonts/zilla-slab-600.woff2) format('woff2'); font-display: swap; }
 :root {
   color-scheme: dark;
   --madeira: #6b4a2b; --veio: #5a3d22; --fundo: #4a321c;
@@ -33,7 +35,8 @@ header p { margin: 4px 0 0; color: var(--fraco); }
 .mesa { --d: 27px; --linha: 46px; margin-top: 20px; position: relative; }
 /* só aparece enquanto joga */
 .copo { position: absolute; z-index: 5; width: 104px; height: 118px; margin: -59px 0 0 -52px; opacity: 0; pointer-events: none; }
-.copo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.copo svg { display: none; width: 100%; height: 100%; overflow: visible; }
+.copo svg.vez { display: block; }
 /* guarda o lugar das seis linhas até a lista chegar, pra página não pular */
 #mesa:empty { height: calc(6 * var(--linha)); }
 .linha { display: flex; align-items: center; gap: 12px; height: var(--linha); }
@@ -107,8 +110,8 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
 #rolls::placeholder { color: #75684c; }
 #achadas { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 
-/* daqui pra baixo é leitura: letra comum, sem gracinha */
-.texto { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 68ch; margin: 44px auto 0; }
+/* daqui pra baixo é leitura: letra boa de ler, sem gracinha */
+.texto { font: 19px/1.5 'Zilla Slab', Georgia, serif; max-width: 68ch; margin: 44px auto 0; }
 .texto h2 { font-family: VT323, monospace; margin: 36px 0 12px; }
 .texto details { border-top: 2px dashed var(--fraco); }
 .texto summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
@@ -117,7 +120,7 @@ legend { padding: 0; margin-bottom: 6px; color: var(--fraco); }
 .texto li { margin: 6px 0; overflow-wrap: anywhere; }
 .texto footer img { vertical-align: -10px; }
 .texto footer p { margin: 0; }
-.texto footer { display: grid; gap: 10px; margin-top: 36px; font-size: 15px; }
+.texto footer { display: grid; gap: 10px; margin-top: 36px; font-size: 17px; }
 
 @media (min-width: 680px) {
   main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 32px; padding-top: 36px; align-items: start; }
