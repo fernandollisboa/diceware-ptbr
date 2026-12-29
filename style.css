@@ -334,3 +334,14 @@ sup, sub { font-size: .7em; line-height: 0; }
   font-size: 13px;
   color: var(--muted);
 }
+
+.carinho {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.carinho img {
+  width: 24px;
+  height: 24px;
+  vertical-align: -7px;
+}
