@@ -5,7 +5,7 @@ Gerador de frases-senha com palavras em português, no estilo da [lista longa da
 **Site:** https://senhas.tolisa.com.br/
 
 ```
-bacano-forrar-singelo-nadadeira-cabresto-marinar
+acerola-forrar-singelo-nadadeira-cabresto-marinar
 ```
 
 ## Por que funciona
@@ -63,7 +63,7 @@ cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -s
 - Palavras reais: conferidas no dicionário do corretor do LibreOffice ([pythonprobr/palavras](https://github.com/pythonprobr/palavras)).
 - Sem plurais quando o singular está na lista, e só uma forma de cada par de gênero (gato/gata).
 - Sem ofensa a grupos de pessoas, termos sensíveis nem palavrão pesado; 13 xingamentos leves entraram de propósito ([`build/denylist.txt`](build/denylist.txt)).
-- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, quase todos os nomes próprios e palavras que só existem com acento; entraram acerola, comida e cultura do Brasil, estados e capitais, vizinhos da América do Sul, times de futebol e uns xingamentos leves ([`build/revisao.txt`](build/revisao.txt)).
+- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, quase todos os nomes próprios e palavras que só existem com acento; entraram acerola, comida e cultura do Brasil, estados e capitais, vizinhos da América do Sul, times de futebol, tarô, astrologia e uns xingamentos leves ([`build/revisao.txt`](build/revisao.txt)).
 
 Para gerar de novo:
 

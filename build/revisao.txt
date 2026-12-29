@@ -30,6 +30,20 @@
 +vasco +santos +palmeiras +fluminense +botafogo +sport +coritiba +bragantino +portuguesa +guarani +paysandu
 +campinense +bangu +madureira +olaria +mirassol +londrina +sampaio
 
+# taro e astrologia
++imperatriz +hierofante +enamorados +papisa +pendurado +julgamento +arcano +cartomante +ascendente +astrologia
++netuno +urano +marte
+
+# misticismo e festa
++benzedeira +mandinga +figa +eclipse +ciranda +arraial +sinuca
+
+# mais festa, bicho e fruta
++quadrilha +truco +rezadeira +pirilampo +vuvuzela +tangerina +jenipapo +carambola +pitomba
+
+# gente, bicho e carinho
++seresta +sambista +repentista +pipoqueiro +sorveteiro +calango +maritaca +feirante +farofeiro +pimentinha
++fuxico +aconchego +cocoruto +bagunceiro +aroeira
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -110,7 +124,7 @@ jorge juan juana juanita juarez judeia judite juliana julieta juma juvenal kemp 
 landru laredo lari lauro leandro lear leila leone leto lili lino lisboa lissa lorca lovelace lucas luciana
 luisiana luna lupo lutero luzia lyme macau madonna madras magda maiorca malala maldivas mali malta malu
 manoel manolo manu manuel marcela marcelino marconi mari maria mariana mariela marisa marques marselha marta
-marte martel martim martinho martinica masato mateus matilda mauro maxim maxwell medina melania melba melchior
+martel martim martinho martinica masato mateus matilda mauro maxim maxwell medina melania melba melchior
 melo mena merlim miami miguel milena milo milu mimi minerva moana modena moreira muniz murnau nadal nair nando
 nani nantes napier nara navarro nero nestor newton nicolau nilo nina nini noel nonato nunes nuno
 olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palomar papua paris parma
@@ -170,3 +184,10 @@ cotovias gentios melros
 palmeira occipital adrenal dermatite difteria distrofia eczema enfisema glicemia hemofilia nitroso oximetria
 peridural propano sarcoma sinusal cranial maximal
 muricoca
+brigue cicuta dinar emir fiorde faquir garbo insone juta merceeiro matrona simiano verdugo
+incutir diorama consorte insidioso iene rublo euro
+andaluz charco comarca dossel mirra sunita xiita
+alcide
+mexerica
+casino vector zinho esto molina rail stands round performer vitro tropicana judia pigmeu espanca abortar
+judias pigmeus
