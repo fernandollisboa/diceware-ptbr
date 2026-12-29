@@ -26,6 +26,10 @@
 +piparote +sopapo +bugiganga +trambolho +molecagem +travessura +piripaque +faniquito +siricutico +fricote
 +xereta +enxerido +puxadinho +jeitinho +birosca +muamba
 
+# times de futebol sem acento no nome
++vasco +santos +palmeiras +fluminense +botafogo +sport +coritiba +bragantino +portuguesa +guarani +paysandu
++campinense +bangu +madureira +olaria +mirassol +londrina +sampaio
+
 # xingamento leve, de volta porque tem graca (vale mais que a denylist)
 +babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
 
@@ -113,7 +117,7 @@ olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palomar papua paris
 patel paul paula paulino pepe peri petra pilatos plutarco pluto policarpo pomona portland pretoria
 prius purim quesada quiroga rafael rafi raimundo raji rambo ramona rangel raquel raul ravana rebeca regina
 reno riana ricardo riga rioja rita roberto rodes rodolfo rodrigo roma romeu rosalina rosina ruanda rumi sabin
-sabina sacha sade sales salter sampaio sancho sansa santana santoro sarah saran sava saxe selene
+sabina sacha sade sales salter sancho sansa santana santoro sarah saran sava saxe selene
 seminole serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
 sodoma sofia solano soriano sosa soto sousa souza stevens sucre sumatra suna suri susano talma tani tate tatsu
 tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin
@@ -161,3 +165,7 @@ turfa tule tandem sultana sarraceno quark proximal prelado polca plexo pleural p
 mitral melro matiz gentio frugal florete esquife escalope epidural corcel clava cinzel camafeu cadafalso
 borgonha
 cotovias gentios melros
+
+# medicina demais, ou parecida com time
+palmeira occipital adrenal dermatite difteria distrofia eczema enfisema glicemia hemofilia nitroso oximetria
+peridural propano sarcoma sinusal cranial maximal
