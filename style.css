@@ -145,6 +145,7 @@ details[open] > summary::before { rotate: 90deg; }
 .texto li { margin: 6px 0; overflow-wrap: anywhere; }
 .texto footer img { vertical-align: -10px; position: relative; cursor: pointer; }
 .escondida { opacity: 0; }
+@media print { .escondida { opacity: 1; } }
 .texto footer p { margin: 0; }
 .texto footer { display: grid; gap: 10px; margin-top: 36px; font-size: 17px; }
 
