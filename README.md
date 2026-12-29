@@ -58,12 +58,12 @@ cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -s
 
 `diceware-ptbr.txt` tem uma palavra por linha, no formato `11111<TAB>abacate`.
 
-- 4 a 9 letras (pernambuco, com 10, é a exceção), só `a-z` (sem acento, cedilha ou hífen), para digitar em qualquer teclado.
+- 4 a 10 letras, só `a-z` (sem acento, cedilha ou hífen), para digitar em qualquer teclado.
 - Palavras comuns: ordem de frequência das legendas do OpenSubtitles 2018 ([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)).
 - Palavras reais: conferidas no dicionário do corretor do LibreOffice ([pythonprobr/palavras](https://github.com/pythonprobr/palavras)).
 - Sem plurais quando o singular está na lista, e só uma forma de cada par de gênero (gato/gata).
 - Sem ofensa a grupos de pessoas, termos sensíveis nem palavrão pesado; 13 xingamentos leves entraram de propósito ([`build/denylist.txt`](build/denylist.txt)).
-- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, nomes próprios e palavras que só existem com acento; entraram acerola, os xingamentos leves e os estados do Nordeste sem acento no nome ([`build/revisao.txt`](build/revisao.txt)).
+- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, quase todos os nomes próprios e palavras que só existem com acento; entraram acerola, comida e cultura do Brasil, estados e capitais, vizinhos da América do Sul, times de futebol e uns xingamentos leves ([`build/revisao.txt`](build/revisao.txt)).
 
 Para gerar de novo:
 
