@@ -16,7 +16,8 @@ Regras:
   3. Remove palavras da denylist e seus plurais/variacoes de genero.
   4. Remove plurais quando o singular ja esta na lista (casas, nuvens, oficiais...).
   5. Remove o par de genero (gato/gata): fica o mais frequente.
-  6. Remove as palavras da REVISAO (lida por gente e robo) e garante as marcadas com +.
+  6. Remove as palavras da REVISAO (lida por gente e robo) e garante as marcadas com +,
+     mesmo que estejam na denylist ou sejam raras.
   7. Pega as 7776 mais frequentes, ordena alfabeticamente e numera 11111..66666.
 """
 import itertools

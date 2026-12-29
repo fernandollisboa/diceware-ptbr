@@ -6,6 +6,9 @@
 # estados do Nordeste que se escrevem sem acento
 +alagoas +bahia +pernambuco +sergipe
 
+# xingamento leve, de volta porque tem graca (vale mais que a denylist)
++babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
+
 # grafia ou uso de Portugal
 aluguer aspeto aterragem autocarro azoto basebol berma bolseiro bombista borla caril charro checo cobarde
 coiro concelho contentor detective detetor dezasseis dezassete dossier electro equipa excepto facto ficheiro
@@ -49,8 +52,8 @@ nano narco neuro orto prem prez psico rino stat
 # ofensa, vulgaridade ou assunto pesado
 aids autismo baranga bimba boazona boazuda boche branquelo brocha bronha caganeira cagona canceroso carcamano
 carcinoma chana deflorar enrabar escrotal genocida glande gordona haraquiri hotentote lepra leproso machona
-merdoso natimorto negreiro peniano pepeca pipi psicopata pubiano pulha queca retal sacana sacanear skinhead
-sociopata sodomizar tesudo toba trepa trepar xereca
+merdoso natimorto negreiro peniano pepeca pipi psicopata pubiano pulha queca retal sacanear skinhead sociopata
+sodomizar tesudo toba trepa trepar xereca
 
 # rara demais para lembrar
 adar aino akan angor argento asura babu bada bandar begum biosofia boiardo bulbul caluda chela chim clozapina

@@ -62,8 +62,8 @@ cut -f2 diceware-ptbr.txt | shuf -r -n 6 --random-source=/dev/urandom | paste -s
 - Palavras comuns: ordem de frequência das legendas do OpenSubtitles 2018 ([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)).
 - Palavras reais: conferidas no dicionário do corretor do LibreOffice ([pythonprobr/palavras](https://github.com/pythonprobr/palavras)).
 - Sem plurais quando o singular está na lista, e só uma forma de cada par de gênero (gato/gata).
-- Sem palavrões, ofensas e termos sensíveis ([`build/denylist.txt`](build/denylist.txt)).
-- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, nomes próprios e palavras que só existem com acento; entraram acerola e os estados do Nordeste sem acento no nome ([`build/revisao.txt`](build/revisao.txt)).
+- Sem ofensa a grupos de pessoas, termos sensíveis nem palavrão pesado; 13 xingamentos leves entraram de propósito ([`build/denylist.txt`](build/denylist.txt)).
+- Revisada palavra por palavra: saíram grafias de Portugal, estrangeirismos, nomes próprios e palavras que só existem com acento; entraram acerola, os xingamentos leves e os estados do Nordeste sem acento no nome ([`build/revisao.txt`](build/revisao.txt)).
 
 Para gerar de novo:
 
