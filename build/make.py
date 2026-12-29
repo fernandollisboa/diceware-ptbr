@@ -2,7 +2,7 @@
 """Gera a lista diceware-ptbr (7776 palavras) a partir de duas fontes publicas.
 
 Uso:
-  python3 build/make.py FREQ.txt PALAVRAS.txt DENYLIST.txt SAIDA.txt
+  python3 build/make.py FREQ.txt PALAVRAS.txt DENYLIST.txt REVISAO.txt SAIDA.txt
 
 Fontes:
   FREQ.txt      hermitdave/FrequencyWords content/2018/pt_br/pt_br_full.txt
@@ -16,7 +16,9 @@ Regras:
   3. Remove palavras da denylist e seus plurais/variacoes de genero.
   4. Remove plurais quando o singular ja esta na lista (casas, nuvens, oficiais...).
   5. Remove o par de genero (gato/gata): fica o mais frequente.
-  6. Pega as 7776 mais frequentes, ordena alfabeticamente e numera 11111..66666.
+  6. Remove as palavras da REVISAO (lida por gente e robo) e garante as marcadas com +,
+     mesmo que estejam na denylist ou sejam raras.
+  7. Pega as 7776 mais frequentes, ordena alfabeticamente e numera 11111..66666.
 """
 import itertools
 import re
@@ -42,18 +44,25 @@ def variants(w):
             out.add(v[:-1] + ('o' if v[-1] == 'a' else 'a'))
     return out
 
-def main(freq_path, dict_path, deny_path, out_path):
+def main(freq_path, dict_path, deny_path, review_path, out_path):
     dic = set(w.strip() for w in open(dict_path, encoding='utf-8'))
     deny = set()
     for line in open(deny_path, encoding='utf-8'):
         line = line.split('#', 1)[0]
         deny.update(line.split())
+    drop, force = set(), []
+    for line in open(review_path, encoding='utf-8'):
+        for w in line.split('#', 1)[0].split():
+            if w.startswith('+'):
+                force.append(w[1:])
+            else:
+                drop.add(w)
     ok = re.compile(r'^[a-z]{4,9}$')
 
     words, seen = [], set()
     for line in open(freq_path, encoding='utf-8'):
         w = line.split()[0].lower()
-        if w in seen or not ok.match(w) or w not in dic:
+        if w in seen or not ok.match(w) or w not in dic or w in drop:
             continue
         if variants(w) & deny:
             continue
@@ -88,6 +97,10 @@ def main(freq_path, dict_path, deny_path, out_path):
     print(f'candidatas {len(words)}, depois de deduplicar {len(kept)}', file=sys.stderr)
     if len(kept) < N:
         sys.exit('palavras insuficientes')
+    bad = [w for w in force if not re.fullmatch('[a-z]{4,}', w) or w in drop]
+    if bad:
+        sys.exit(f'nao da para incluir: {bad}')
+    kept = force + [w for w in kept if w not in force]
     sel = sorted(kept[:N])
     codes = (''.join(p) for p in itertools.product('123456', repeat=5))
     with open(out_path, 'w', encoding='utf-8') as f:
@@ -95,6 +108,6 @@ def main(freq_path, dict_path, deny_path, out_path):
             f.write(f'{c}\t{w}\n')
 
 if __name__ == '__main__':
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6:
         sys.exit(__doc__)
     main(*sys.argv[1:])

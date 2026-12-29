@@ -1,0 +1,121 @@
+# Revisao feita palavra por palavra. Aqui a remocao e exata: nao leva junto plural nem par de genero
+# (para isso existe a denylist.txt). Uma linha com + poe a palavra na lista mesmo que ela seja rara.
+
++acerola
+
+# estados do Nordeste que se escrevem sem acento
++alagoas +bahia +pernambuco +sergipe
+
+# xingamento leve, de volta porque tem graca (vale mais que a denylist)
++babaca +bosta +bunda +cacete +calhorda +chifrudo +corno +cretino +idiota +imbecil +merda +sacana +titica
+
+# grafia ou uso de Portugal
+aluguer aspeto aterragem autocarro azoto basebol berma bolseiro bombista borla caril charro checo cobarde
+coiro concelho contentor detective detetor dezasseis dezassete dossier electro equipa excepto facto ficheiro
+glaciar historial joalharia judo mangal nalgum neptuno parvo peluche planear porreiro queque registar registo
+sanita sarilhos subtil tarte tecto tsar
+
+# erro de grafia ou palavra que nao existe
+abcesso acordeon andoriano anji azteca baber bacano badi bedelia beldar bilu bodi bondi bubu bugle calum caral
+cari casti catalano ceno chacha chameli charo charu chau chavo chichi chor chui cono cucu dabo deia demostrar
+dine diore disa dondo dore fando femural fife fisa gage garo geno ginge goli gondo goni grafiti inge jaga jesu
+jingim jola jomo jono jule juna kazinho kilo kilowatt lala leco lica lila linx londo lope maar maari macoco
+macu madi mair maire maja malita manette mangu manju marchal marja marmo maruge masa mati miao mingo miri mogo
+morfar mori mosa moti motome muio mumbo mutano nadim naga nagar nagi nandi nanga nanine naru naze neda niza
+nola nubo odum omoide opal osela pale panco pani panta pati patrol pear pema pepel pexe pili pima piri piza
+preguntar pumari quado queri rane requere rezinha riquenho saim saru seri sinestro subvoador suru sussu tali
+tamo tando taque tava teno tins tobira tongo topaz torgo tori trager trifeta tunes turi unas varno vite vudu
+xenos zana
+
+# so existe com acento, cedilha ou hifen
+agar antrax anus apex audio braco cade cafe chale colonia comedia dodo galaxia gangster gogo gracas graviton
+hetero india iris irma jaco lele lolo miuda pate poca polio porfiria radio reseda sari seculo sera socio tabua
+taxi tera termite toto video xara
+
+# estrangeirismo que nao pegou no Brasil
+aardvark able allegro alter anchor angel anthrax apart arcane argon average baby back bang barnacle beach
+beeper best bianco bite bitter blanco bleu blue bona bordeaux bridge bull bulldozer caddie calendar carrier
+cartoon chaise champagne chauffeur cholo cocoa collants color cordon cream crude cute dace delirium disc doble
+doctor dolce doll dorado double erectus error eternal faire fait fate flaco flare flipper focus garage garde
+gate glam goal golf graffiti gram grand gumbo hacer here hobo homo honor hors hotline huerta jinx joint jour
+later laude liber limousine line made mail manager marijuana miserere mocha modus mojo mortem mortis mouche
+muchacho mule muscle native noble noise nope novel nunc omnes operandi orange ordo ouzo palo panzer part pence
+perro petit promenade putter puzzle rani regal rent rhesus ringer roadie roadster robot sable sacre sage sail
+saint sainte sati satori scone self seller service setter sharing shop sire situ slalom sore spaghetti stereo
+stops stout strings suisse swahili tamale tease teenager tengo tibi torito tremens triple trips trojan tutti
+vade venture vitae vivre vous zombie
+
+# sigla, prefixo ou pedaco de palavra
+cias ciber coli edta endo eval greco hemi hipo info inter intra iorquino jitsu kung lero maxi mili morfo multi
+nano narco neuro orto prem prez psico rino stat
+
+# ofensa, vulgaridade ou assunto pesado
+aids autismo baranga bimba boazona boazuda boche branquelo brocha bronha caganeira cagona canceroso carcamano
+carcinoma chana deflorar enrabar escrotal genocida glande gordona haraquiri hotentote lepra leproso machona
+merdoso natimorto negreiro peniano pepeca pipi psicopata pubiano pulha queca retal sacanear skinhead sociopata
+sodomizar tesudo toba trepa trepar xereca
+
+# rara demais para lembrar
+adar aino akan angor argento asura babu bada bandar begum biosofia boiardo bulbul caluda chela chim clozapina
+curro digoxina dolor elzevir estase etomidato facundo floreal fortitude fulminato geena glioma gral gusano
+hadji haji hamato hilo hioide hopi hula hutu ipeca ires jacobita jaque jimbo khmer leiva liar licorne linde
+lise lite lorazepam mahdi malvo manchu mandi manitol manitu mantel margrave messalina midazolam mistral moira
+mores mungo nacele naloxona nandu narceja oxicoco palanca palomino petequial polina politburo progeria puri
+questor quimo rada raga rami rana ratel ricina romani rutabaga saboga sabra sado sano sardar sega sema sepsia
+sito tabi tenar tepe teratoma tetrarca tetraz tojo troponina tuco unos varfarina vicariato zibelina
+
+# nome proprio
+abel abelardo acapulco adel adelaide adele adil adonai afonso agostinho agripa agustina aires alabama alasca
+alastor albano alecto alemanha alena alexandre alexia alger alhambra alicante almada almeida alonso alvarado
+alves amadeu amaral amelia amorim anacleto anas andes andrade angelica angelino angelita angola ania antilhas
+antonieta antonino aquiles argel argo ariadne asperger assis astarte aureliano azaria azazel baal babi baco
+balboa baltar baltimore balto bandari barcelona bari barolo basileia beatle benjamin beno berlim bernardo
+berta bibi bismarck boeing bolonha bond borges boston braga breslau bretanha bristol bruno bruxelas bueno
+caetano caim cairo cali calisto calvino camila campbell capella capitol capra capuleto cardoso caribe carlina
+carlos carlota carme carmelo carmo carmona cartagena casimiro cassandra castro catalina catarina caterina
+celestina celina celso cesare chaco cham charlote cheyne chile china choi christi cila cingapura clarissa
+cline conan coombs coreia cori corina cornualha corrina cosme creta cris cristiano croce cuenca cullen curie
+dafne delfina dembe diana didi dima dino diogo dogon domiciano donato dorcas drago dresden duda dumbo eduardo
+egeu egito einstein elias elina elvira emelia emiliano enel enoque erica eros espanha euclides europa evelina
+fabiano fagundes faustino fedra feldman fermi fernandes fernando fido fifi filipe fini francisco frederica
+freon gabu gael gaeta gaia galeno gamboa ganges ganimedes garuda gauss gavroche genoa georgina gita golias
+gomes guatemala gugu guiana guilherme guto hamada hari hefner helena helene henrique henry heraldo hermes
+hermione hesse holanda honduras hortense humberto hungria iago iara indochina iolco iole ione irene irlanda
+isabel isabela isidoro israel jacobo jamaica jango janita janja jano java jeju jeremias joana joaquim john
+jorge juan juana juanita juarez judeia judite juliana julieta juma juvenal kemp laertes lahore lana landau
+landru laredo lari lauro leandro lear leila leone leto lili lino lisboa lissa lorca lovelace lucas luciana
+luisiana luna lupo lutero luzia lyme macau madonna madras magda maiorca malala maldivas mali malta malu manaus
+manoel manolo manu manuel marcela marcelino marconi mari maria mariana mariela marisa marques marselha marta
+marte martel martim martinho martinica masato mateus matilda mauro maxim maxwell medina melania melba melchior
+melo mena merlim miami miguel milena milo milu mimi minerva moana modena moreira muniz murnau nadal nair nando
+nani nantes napier nara navarro nepal nero nestor newton nicolau nilo nina nini noel nonato noruega nunes nuno
+olga olmedo omaha osvaldo otelo otis otoni oxford paco padma palestina palomar papua paraguai paris parma
+patel paul paula paulino pepe peri petra pilatos plutarco pluto policarpo pomona portland portugal pretoria
+prius purim quesada quiroga rafael rafi raimundo raji rambo ramona rangel raquel raul ravana rebeca regina
+reno riana ricardo riga rioja rita roberto rodes rodolfo rodrigo roma romeu rosalina rosina ruanda rumi sabin
+sabina sacha sade sales salter sampaio sancho sansa santana santiago santoro sarah saran sava saxe selene
+seminole senegal serafina severino sevilha sidi siemens siena silene silva silvano siqueira siracusa siro siva
+sodoma sofia solano soriano sosa soto sousa souza stevens sucre sumatra suna suri susano talma tani tate tatsu
+tavares teixeira tempe tenerife teodoro teresa tesla texas tiago tibete timor tito tobias tobin tocantins
+toledo tonho tonia toninho torino toru tova trajano turquia twitter uruguai valentim valentino valhala
+valverde vanessa vatel vaticano veneza venezuela vera vernon vicente vico victor vidal viena vini viriato
+vitor voltaire vulcano weber xanten zaire zama zanzibar zezinho zito zola
+
+# outras
+abreu acme aikido alfalfa amanita amaro anti apartheid aprouver asbesto atracagem autopista babaquice
+bandoneon bangue barbecue bastilha beatles benjamim benta bijou biltre bipolar bonzo boutique braxton break
+bronte buena buenas buenos bureau cacilda caiena cancro cannabis canuto caolho caris carolina carolinas
+casanova chambre charneca checos chinas chino chopp cianureto clear clips coclear codicilo congo contactar
+continuum controlos convosco coronal corso cracker crackers croque croupier dalai defensa denegrir dervixe
+desporto diazepam dina dioxina distal doge ducto ebola efedrina emos empalar entourage eugenia experto
+favelado francisca fulcro futa gago gaio gajo galileu gare garrincha gauche gear gentalha gila ginkgo gonzo
+gorducho gris guano gunga habeas halibute heleno heparina herpes himalaia homofobia insider interviu invulgar
+japa jeca jeep jesus juju juliano juri laurel legba leitelho leucemia linfoma lipo liquor lopes madalena mails
+mainframe maniaco manila maple marianas mariano marias marine martins meca melissa mile miramar miso misoginia
+moca mochi molestar mona mono mordidela muto mutual nega nobel noir obus ogre palace palmira palos panico
+paragem pastorela paulo pedroso penicos pepes pequim perceptor peta petar petro pimpinela pobretona polaca
+polaco polacos ponderosa pool pope pras priori propofol prum punjabi quetamina quisto quorum rabo rabos
+racismo registos rego riesling roberta rotunda rouge sabras sadismo sagital saladino sample sapiens satanismo
+sauvignon sector sellers senil sidecar silvo sionismo sirigaita spin stress suede sutra tabor tailleur talar
+tape tara taro taxis techno tedesco timo titi tomahawk tomai toros trade trevor trial trude veras veredicto
+vero viragem vulcana western xixi yuppie zolpidem zulu
