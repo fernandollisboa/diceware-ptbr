@@ -1,7 +1,7 @@
 'use strict';
 {
   const TAMANHO = 7776, MIN = 3, MAX = 12, SIMBOLOS = '!@#$%&*?';
-  const CORES = ['#a82420', '#1d4f8c', '#2b2b2b'];
+  const CORES = ['#a82420', '#1d4f8c', '#15703a'];
   const PONTOS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   const $ = (id) => document.getElementById(id);
   const parado = matchMedia('(prefers-reduced-motion: reduce)');
