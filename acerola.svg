@@ -8,42 +8,80 @@
 
   <!-- SOMBRAS no chão -->
   <g id="sombras" fill="#4a321c">
-    <ellipse cx="240" cy="632" rx="215" ry="20"/>
-    <ellipse cx="815" cy="642" rx="365" ry="19"/>
+    <ellipse cx="600" cy="632" rx="560" ry="22"/>
   </g>
 
-  <!-- MESA comprida de madeira clara -->
+  <!-- PERNAS E NADADEIRAS, vistas por baixo da mesa -->
+  <g id="pernas-e-nadadeiras">
+    <g transform="translate(222.6 72) scale(.85)">
+    <g id="nadadeiras">
+      <g id="nadadeira">
+        <path d="M312 552C330 540 356 540 370 552C410 556 455 548 502 528Q512 552 502 572Q518 594 500 612Q502 638 478 652C430 628 380 622 334 612C312 606 304 575 312 552Z" fill="#1d4f8c" stroke="#222" stroke-width="7"/>
+        <path d="M392 577L478 556M390 590L476 593M384 602L462 626" stroke="#7fb0e0" stroke-width="7"/>
+        <ellipse cx="342" cy="563" rx="24" ry="12" fill="#222"/>
+      </g>
+      <use href="#nadadeira" transform="matrix(-1 0 0 1 535 0)"/>
+    </g>
+    </g>
+    <g id="pernas"><path d="M400 340L387 548M500 340L513 548" stroke="#222" stroke-width="28"/><path d="M400 340L387 548M500 340L513 548" stroke="#b3221f" stroke-width="15"/></g>
+  </g>
+
+  <!-- MESA larga de madeira clara -->
   <g id="mesa" stroke="#222" stroke-width="7">
-    <path d="M545 510h26v98h-26zM1066 510h26v98h-26z" fill="#7d5429"/>
-    <path d="M474 505h36v135h-36zM1116 505h36v135h-36z" fill="#b98046"/>
-    <path d="M476 376H1132L1172 490H436Z" fill="#d09a5b"/>
-    <path d="M436 490H1172V514H436Z" fill="#b98046"/>
+    <path d="M150 470h26v138h-26zM1030 470h26v138h-26z" fill="#7d5429"/>
+    <path d="M70 465h36v175h-36zM1098 465h36v175h-36z" fill="#b98046"/>
+    <path d="M84 330H1118L1172 455H30Z" fill="#d09a5b"/>
+    <path d="M30 455H1172V478H30Z" fill="#b98046"/>
   </g>
 
-  <!-- PANO singelo: metade direita já assentada e lisa; a ponta esquerda ainda é um rolo por abrir -->
+  <!-- PANO singelo: já liso na mesa; a ponta esquerda ainda é um rolo por abrir -->
   <g id="pano">
-    <path id="pano-forma" d="M1104 376H572L538 490V558Q630 566 740 559T940 559T1136 558V490Z" fill="#f3e7c8" stroke="#222" stroke-width="7"/>
-    <!-- caída na frente -->
-    <path d="M542 490H1132V555Q1040 564 940 555.500T740 555.500T542 554Z" fill="#dccba2"/>
-    <!-- dobras da caída -->
-    <path d="M640 500V530M800 500V526M930 500V530M1070 500V526" stroke="#bfab7c" stroke-width="6"/>
-    <!-- bainha simples -->
-    <path d="M544 541H1130" stroke="#bfab7c" stroke-width="4"/>
-    <!-- remendo -->
-    <g id="remendo" transform="translate(1000 517) rotate(-5)"><rect x="-17" y="-15" width="34" height="30" fill="#c9a36a"/><rect x="-17" y="-15" width="34" height="30" stroke="#6b4a2b" stroke-width="4" stroke-dasharray="6 7"/></g>
-    <!-- florzinha -->
-    <g id="florzinha" transform="translate(715 517)"><g fill="#1d4f8c"><circle cy="-8" r="6.500"/><circle cx="8" cy="-3" r="6.500"/><circle cx="5" cy="7" r="6.500"/><circle cx="-5" cy="7" r="6.500"/><circle cx="-8" cy="-3" r="6.500"/></g><circle r="5" fill="#ffc45c"/></g>
-    <!-- rolo -->
-    <g id="rolo" transform="translate(-20 0)">
-      <path d="M574 352L528 478A34 34 0 0 0 594 494L634 372A32 32 0 0 0 574 352Z" fill="#f3e7c8" stroke="#222" stroke-width="7"/>
-      <path d="M612 352L577 456" stroke="#dccba2" stroke-width="12"/>
-      <circle cx="561" cy="486" r="34" fill="#dccba2" stroke="#222" stroke-width="7"/>
-      <path d="M592 498C574 520 536 508 540 482C544 460 578 462 578 484C578 498 560 500 559 487" stroke="#222" stroke-width="6"/>
+    <path id="pano-forma" d="M1092 330H172L126 455V500Q300 507 480 501T840 501T1136 500V455Z" fill="#f3e7c8" stroke="#222" stroke-width="7"/>
+    <path id="caida" d="M130 455H1132V496.500Q1000 503 840 497.500T480 497.500T130 496.500Z" fill="#dccba2"/>
+    <path id="bainha" d="M132 487H1130" stroke="#bfab7c" stroke-width="4"/>
+    <g id="remendo" transform="translate(560 474) rotate(-4)"><rect x="-17" y="-13" width="34" height="26" fill="#c9a36a"/><rect x="-17" y="-13" width="34" height="26" stroke="#6b4a2b" stroke-width="4" stroke-dasharray="6 7"/></g>
+    <g id="florzinha" transform="translate(400 428)"><g fill="#1d4f8c"><circle cy="-8" r="6.5"/><circle cx="8" cy="-3" r="6.5"/><circle cx="5" cy="7" r="6.5"/><circle cx="-5" cy="7" r="6.5"/><circle cx="-8" cy="-3" r="6.5"/></g><circle r="5" fill="#ffc45c"/></g>
+    <g id="rolo">
+      <path d="M153 306L99 442A34 34 0 0 0 165 458L214 326A32 32 0 0 0 153 306Z" fill="#f3e7c8" stroke="#222" stroke-width="7"/>
+      <path d="M192 308L149 420" stroke="#dccba2" stroke-width="12"/>
+      <circle cx="132" cy="450" r="34" fill="#dccba2" stroke="#222" stroke-width="7"/>
+      <path d="M163 462C145 484 107 472 111 446C115 424 149 426 149 448C149 462 131 464 130 451" stroke="#222" stroke-width="6"/>
+    </g>
+  </g>
+
+  <!-- BRAÇOS, um de cada lado do corpo (o corpo cobre os ombros) -->
+  <g id="bracos">
+    <g id="braco-pano"><path d="M314 220Q262 230 238 278Q229 297 236 316Q247 350 276 374" stroke="#222" stroke-width="31"/><path d="M314 220Q262 230 238 278Q229 297 236 316Q247 350 276 374" stroke="#e63620" stroke-width="17"/></g>
+    <g id="braco-corda"><path d="M586 220Q638 230 662 278Q671 297 664 316Q653 350 624 374" stroke="#222" stroke-width="31"/><path d="M586 220Q638 230 662 278Q671 297 664 316Q653 350 624 374" stroke="#e63620" stroke-width="17"/></g>
+  </g>
+
+  <!-- ACEROLA de frente, atrás da mesa (o recorte esconde o que fica abaixo do tampo) -->
+  <clipPath id="atras-da-mesa"><rect width="1200" height="328"/></clipPath>
+  <g id="acerola" clip-path="url(#atras-da-mesa)">
+    <g transform="translate(200.7 -22) scale(.92)">
+      <g id="corpo">
+        <path d="M200 176C218 144 324 144 342 176C392 146 448 198 446 274C444 350 392 408 343 388C324 418 218 418 199 388C150 408 98 350 96 274C94 198 150 146 200 176Z" fill="#e63620" stroke="#222" stroke-width="7.5"/>
+        <path d="M103 308C116 366 158 400 199 384C218 414 324 414 343 384C384 400 426 366 439 308C412 348 380 362 352 348C314 374 228 374 190 348C162 362 130 348 103 308Z" fill="#b3221f"/>
+        <path d="M200 178Q173 234 176 286M342 178Q369 234 366 286" stroke="#b3221f" stroke-width="7"/>
+        <path d="M120 258Q118 220 142 200" stroke="#ff9a80" stroke-width="15"/>
+      </g>
+      <g id="cabinho" stroke="#222" stroke-width="7.5" transform="translate(0 16)">
+        <path d="M268 98C246 104 232 94 216 100C200 94 188 98 174 88C162 86 154 78 142 76C152 62 166 64 176 52C192 56 204 46 220 56C240 58 260 76 268 98Z" fill="#15703a"/>
+        <path d="M274 98C296 104 310 94 326 100C342 94 354 98 368 88C380 86 388 78 400 76C390 62 376 64 366 52C350 56 338 46 322 56C302 58 282 76 274 98Z" fill="#15703a"/>
+        <path d="M172 74Q214 70 246 88M370 74Q328 70 296 88" stroke="#3d9a4f" stroke-width="5"/>
+        <path d="M271 152Q268 124 272 96" stroke-width="25"/><path d="M271 152Q268 124 272 96" stroke="#8a6a35" stroke-width="11"/>
+      </g>
+      <g id="flor" transform="translate(228 160)"><g fill="#f7a8c4" stroke="#222" stroke-width="6"><circle cy="-17" r="12"/><circle cx="16" cy="-5" r="12"/><circle cx="10" cy="14" r="12"/><circle cx="-10" cy="14" r="12"/><circle cx="-16" cy="-5" r="12"/></g><circle r="11" fill="#f7a8c4"/><circle r="7" fill="#ffc45c"/></g>
+      <g id="rosto">
+        <ellipse cx="229" cy="243" rx="23" ry="28" fill="#fff" stroke="#222" stroke-width="6.5"/><ellipse cx="313" cy="243" rx="23" ry="28" fill="#fff" stroke="#222" stroke-width="6.5"/>
+        <circle cx="229" cy="255" r="12" fill="#222"/><circle cx="313" cy="255" r="12" fill="#222"/>
+        <path d="M235 296Q271 308 307 296Q301 338 271 338Q241 338 235 296Z" fill="#5c0f0d" stroke="#222" stroke-width="6.5"/>
+      </g>
     </g>
   </g>
 
   <!-- PEIXE NA TIGELA (grupo inteiro: mude o transform para mover) -->
-  <g id="peixe-na-tigela" transform="translate(221 52) scale(.82)">
+  <g id="peixe-na-tigela" transform="translate(199 30) scale(.8)">
     <!-- tigela: fundo -->
     <g id="tigela-fundo">
       <ellipse cx="880" cy="425" rx="235" ry="48" fill="#f6efdc" stroke="#222" stroke-width="7"/>
@@ -87,69 +125,22 @@
     </g>
   </g>
 
-  <!-- CORDA do cabresto -->
-  <g id="corda"><path d="M500 276Q518 256 520 226C610 280 720 412 808 379" stroke="#222" stroke-width="19"/><path d="M500 276Q518 256 520 226C610 280 720 412 808 379" stroke="#ffc45c" stroke-width="9"/><circle cx="809" cy="379" r="10" fill="#f6efdc" stroke="#222" stroke-width="6"/></g>
+  <!-- CORDA do cabresto: da argola do queixo até a mão, com a ponta solta no pano -->
+  <g id="corda"><path id="corda-forma" d="M560 422Q596 428 606 396L640 393C690 410 740 390 772 349" stroke="#222" stroke-width="18"/><path d="M560 422Q596 428 606 396L640 393C690 410 740 390 772 349" stroke="#ffc45c" stroke-width="8.5"/><circle cx="773" cy="349" r="10" fill="#f6efdc" stroke="#222" stroke-width="6"/></g>
 
-  <!-- ACEROLA -->
-  <g id="acerola">
-    <!-- braço de trás (corda) -->
-    <g id="braco-corda"><path d="M385 285Q450 290 508 232" stroke="#222" stroke-width="29"/><path d="M385 285Q450 290 508 232" stroke="#a82420" stroke-width="15"/></g>
-    <!-- nadadeiras e pernas -->
-    <g transform="translate(-6 52) scale(.92)">
-    <g id="nadadeiras">
-        <g id="nadadeira">
-          <path d="M312 552C330 540 356 540 370 552C410 556 455 548 502 528Q512 552 502 572Q518 594 500 612Q502 638 478 652C430 628 380 622 334 612C312 606 304 575 312 552Z" fill="#1d4f8c" stroke="#222" stroke-width="7"/>
-          <path d="M392 577L478 556M390 590L476 593M384 602L462 626" stroke="#7fb0e0" stroke-width="7"/>
-          <ellipse cx="342" cy="563" rx="24" ry="12" fill="#222"/>
-        </g>
-        <use href="#nadadeira" transform="matrix(-1 0 0 1 535 0)"/>
-      </g>
-    <g id="pernas"><path d="M210 400L193 560M325 400L342 560" stroke="#222" stroke-width="30"/><path d="M210 400L193 560M325 400L342 560" stroke="#b3221f" stroke-width="16"/></g>
-    </g>
-    <!-- corpo, cabinho e rosto, inclinados para a mesa -->
-    <g id="tronco" transform="translate(-6 52) scale(.92) rotate(9 271 420)">
-      <g id="acerolinha" stroke="#222" stroke-width="7.5">
-        <path d="M322 92C332 82 364 82 376 92C396 86 412 104 411 126C410 152 394 168 376 166C366 174 334 174 324 166C306 170 290 152 289 126C288 104 302 86 322 92Z" fill="#e63620"/>
-        <path d="M324 93Q315 104 314 118M376 93Q384 102 386 114" stroke="#b3221f" stroke-width="6"/><path d="M302 128Q300 116 306 108" stroke="#ff9a80" stroke-width="8"/>
-      </g>
-      <g id="corpo">
-        <path d="M200 176C218 144 328 144 346 176C396 146 450 198 448 274C446 350 396 408 347 388C328 418 218 418 199 388C150 408 98 350 96 274C94 198 150 146 200 176Z" fill="#e63620" stroke="#222" stroke-width="7.5"/>
-        <path d="M103 308C116 366 158 400 199 384C218 414 328 414 347 384C388 400 430 366 441 308C414 352 380 366 356 350C318 378 228 378 190 350C166 366 130 352 103 308Z" fill="#b3221f"/>
-        <path d="M200 178Q171 234 174 291M346 178Q391 234 387 291" stroke="#b3221f" stroke-width="7"/><path d="M199 386Q187 374 183 358M347 386Q360 374 365 358" stroke="#7d1512" stroke-width="7"/>
-        <path d="M120 262Q118 222 142 200" stroke="#ff9a80" stroke-width="15"/>
-      </g>
-      <g id="cabinho" stroke="#222" stroke-width="7.5">
-        <path d="M268 98C246 104 232 94 216 100C200 94 188 98 174 88C162 86 154 78 142 76C152 62 166 64 176 52C192 56 204 46 220 56C240 58 260 76 268 98Z" fill="#15703a"/>
-        <path d="M274 96C276 66 296 56 314 54C328 42 342 50 358 42C370 50 382 48 394 56C382 64 380 76 364 80C350 90 338 86 322 94C306 98 290 94 274 96Z" fill="#15703a"/>
-        <path d="M172 74Q214 70 246 88M298 80Q330 62 364 60" stroke="#3d9a4f" stroke-width="5"/>
-        <path d="M271 168Q266 128 272 98Q308 80 344 104" stroke-width="24"/><path d="M271 168Q266 128 272 98Q308 80 344 104" stroke="#8a6a35" stroke-width="11"/>
-      </g>
-      <!-- flor de acerola -->
-      <g id="flor" transform="translate(232 158)"><g fill="#f7a8c4" stroke="#222" stroke-width="6"><circle cy="-17" r="12"/><circle cx="16" cy="-5" r="12"/><circle cx="10" cy="14" r="12"/><circle cx="-10" cy="14" r="12"/><circle cx="-16" cy="-5" r="12"/></g><circle r="11" fill="#f7a8c4"/><circle r="7" fill="#ffc45c"/></g>
-      <g id="rosto" transform="translate(-16 0)">
-        <ellipse cx="285" cy="250" rx="22" ry="28" fill="#fff" stroke="#222" stroke-width="6.5"/><ellipse cx="365" cy="250" rx="22" ry="28" fill="#fff" stroke="#222" stroke-width="6.5"/>
-        <circle cx="294" cy="260" r="12" fill="#222"/><circle cx="374" cy="260" r="12" fill="#222"/>
-        <path d="M290 300Q326 312 362 298Q356 342 326 342Q296 342 290 300Z" fill="#5c0f0d" stroke="#222" stroke-width="6.5"/>
-      </g>
-    </g>
-    <!-- braço da frente (alisa o pano) -->
-    <g id="braco-pano"><path d="M410 335Q580 290 640 388" stroke="#222" stroke-width="30" stroke-linecap="butt"/><path d="M385 340Q580 290 640 388" stroke="#e63620" stroke-width="16"/></g>
-  </g>
-
-  <!-- MÃO ABERTA alisando o pano -->
+  <!-- MÃO ABERTA alisando o pano: dedos para a frente, polegar para o meio -->
   <g id="mao-aberta">
-    <path d="M626 434Q676 450 718 434" stroke="#bfab7c" stroke-width="12"/>
-    <g transform="translate(644 408) rotate(6) scale(.92)">
-      <path d="M6 -10L22 -34M14 -12L64 -20M18 -2L74 -3M16 8L68 14M8 14L50 28" stroke="#222" stroke-width="25"/>
-      <ellipse rx="29" ry="24" fill="#f6efdc" stroke="#222" stroke-width="7"/>
-      <path d="M6 -10L22 -34M14 -12L64 -20M18 -2L74 -3M16 8L68 14M8 14L50 28" stroke="#f6efdc" stroke-width="12"/>
+    <ellipse cx="284" cy="414" rx="42" ry="17" fill="#cdb98a"/>
+    <g transform="translate(281 382)">
+      <path d="M-12 6L-17 31M1 8L0 36M13 6L18 31M14 -3L33 9" stroke="#222" stroke-width="26"/><ellipse rx="22" ry="18" fill="#f6efdc" stroke="#222" stroke-width="13" paint-order="stroke"/>
+      <path d="M-12 6L-17 31M1 8L0 36M13 6L18 31M14 -3L33 9" stroke="#f6efdc" stroke-width="13"/>
     </g>
   </g>
 
-  <!-- MÃO FECHADA na corda -->
-  <g id="mao-corda" transform="translate(522 226) rotate(32)">
-    <rect x="-28" y="-21" width="56" height="42" rx="17" fill="#f6efdc" stroke="#222" stroke-width="7"/>
-    <path d="M-13 -4V18M1 -4V19M15 -4V18" stroke="#222" stroke-width="5"/>
-    <path d="M-20 -14Q0 -30 16 -13" stroke="#222" stroke-width="23"/><path d="M-20 -14Q0 -30 16 -13" stroke="#f6efdc" stroke-width="10"/>
+  <!-- MÃO FECHADA na corda: dedos dobrados por cima, polegar para o meio -->
+  <g id="mao-corda" transform="translate(621 380)">
+    <path d="M-14 2V19M1 2V22M15 2V19M-14 -5L-29 8" stroke="#222" stroke-width="26"/><ellipse rx="22" ry="18" fill="#f6efdc" stroke="#222" stroke-width="13" paint-order="stroke"/>
+    <path d="M-14 2V19M1 2V22M15 2V19M-14 -5L-29 8" stroke="#f6efdc" stroke-width="13"/>
+    <path d="M-6 6V22M8 6V22" stroke="#222" stroke-width="4"/>
   </g>
 </svg>
