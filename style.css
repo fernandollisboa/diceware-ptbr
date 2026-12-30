@@ -173,6 +173,7 @@ details[open] > summary::before { rotate: 90deg; }
 .texto summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
 .texto code { font-size: .9em; overflow-wrap: anywhere; background: var(--fundo); padding: .1em .35em; border-radius: 4px; }
 .texto ul { padding-left: 20px; }
+.cena { display: block; width: 100%; height: auto; border-radius: 10px; }
 .texto li { margin: 6px 0; overflow-wrap: anywhere; }
 .texto footer img { vertical-align: -10px; position: relative; cursor: pointer; }
 .escondida { opacity: 0; }

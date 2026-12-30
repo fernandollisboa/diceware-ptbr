@@ -8,6 +8,20 @@ Gerador de frases-senha com palavras em português, no estilo da [lista longa da
 acerola-forrar-singelo-nadadeira-cabresto-marinar
 ```
 
+(Esta é só um exemplo: não use, porque ela é pública.)
+
+## Como lembrar
+
+Junte as palavras numa cena só, bem absurda:
+
+![Uma acerola de nadadeiras forra a mesa com um pano simples e segura pelo cabresto um peixe que está marinando numa tigela](acerola.svg)
+
+> A **acerola** foi **forrar** a mesa com um pano **singelo**, calçou a **nadadeira**, botou o **cabresto** no peixe e deixou ele **marinar**.
+
+- Quanto mais ridícula a cena, melhor ela gruda. A que você inventa funciona mais que a dos outros.
+- Mantenha a ordem e as palavras exatas: é "forrar", não "forrou".
+- Anote num lugar seguro até decorar, e repita de cabeça nos primeiros dias.
+
 ## Por que funciona
 
 A lista tem 7776 palavras (6⁵, uma para cada resultado de cinco dados). Cada palavra sorteada vale log₂(7776) ≈ 12,9 bits:
