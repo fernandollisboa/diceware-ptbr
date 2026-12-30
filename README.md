@@ -1,4 +1,4 @@
-# qual é a senha?
+# anota a senha
 
 Gerador de frases-senha com palavras em português, no estilo da [lista longa da EFF](https://www.eff.org/dice).
 
