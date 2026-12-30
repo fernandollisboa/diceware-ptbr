@@ -179,7 +179,7 @@
     const focado = document.activeElement === $('convite');
     $('copo').classList.remove('esperando');
     $('convite').hidden = true;
-    $('jogar').textContent = 'joga de novo';
+    $('jogar').textContent = 'gerar outra';
     $('copiar').disabled = false;
     if (focado) $('jogar').focus({ preventScroll: true }); // o convite sumiu: quem usa teclado segue daqui
   }
