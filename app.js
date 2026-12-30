@@ -307,6 +307,8 @@
     $('mais').addEventListener('click', () => muda(st.n + 1));
     document.querySelectorAll('.ajustes input').forEach((e) => e.addEventListener('change', escreve));
     $('rolls').addEventListener('input', mascara);
+    // ao fechar, larga o campo: em navegador que não tira o foco sozinho, o teclado do celular ficava aberto
+    document.querySelector('.casa summary').addEventListener('click', () => $('rolls').blur());
     escreve();
     convida();
   }
